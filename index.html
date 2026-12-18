@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Học Lái Xe Ko Khó — Thầy Hà Long Biên</title>
+  <meta name="description" content="Ôn thi lý thuyết 80 câu hay sai, 7 nhóm mẹo, thi thử đề, mô phỏng 120 tình huống trắc nghiệm, sa hình B1/B2/C1 và đường trường cùng Thầy Hà Long Biên." />
+
+  <!-- PWA & Icon chuẩn iOS / Android -->
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.PNG" />
+  <link rel="icon" type="image/png" href="icon.PNG" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Học Lái Xe Ko Khó" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- Open Graph / Chia sẻ Zalo & Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Học Lái Xe Ko Khó — Thầy Hà Long Biên" />
+  <meta property="og:description" content="Ôn thi 80 câu hay sai, 7 nhóm mẹo, mô phỏng 120 TH trắc nghiệm, sa hình B1/B2/C1 & đường trường thực chiến." />
+  <meta property="og:image" content="icon.PNG" />
+
+  <!-- Tailwind CSS & Font Inter -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes blinkD {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .animate-blink-d { animation: blinkD 0.9s infinite; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-900">
+
+  <!-- HEADER CỐ ĐỊNH -->
+  <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-md border-b border-slate-800">
+    <div class="max-w-xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-blue-950 border border-amber-400/70 p-0.5 shrink-0 overflow-hidden flex items-center justify-center shadow">
+          <img
+            src="icon.PNG"
+            alt="Logo Học Lái Xe Ko Khó"
+            class="w-full h-full object-cover rounded-lg"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <svg class="hidden w-full h-full" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="60" height="60" rx="12" fill="#0F2557"/>
+            <circle cx="30" cy="25" r="13" stroke="#F59E0B" stroke-width="3.5"/>
+            <circle cx="30" cy="25" r="4" fill="#EF4444"/>
+            <path d="M17 25H26M34 25H43M30 29V38" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+            <rect x="8" y="42" width="44" height="12" rx="4" fill="#F59E0B"/>
+            <text x="30" y="50.5" text-anchor="middle" fill="#0F172A" font-size="6.5" font-weight="900">THẦY HÀ</text>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="font-extrabold text-sm tracking-tight text-white truncate">Học Lái Xe Ko Khó</div>
+          <p class="text-[11px] text-slate-300 truncate">Thầy Hà Long Biên • Ôn thi B1, B2 &amp; C1</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          onclick="openPinModal()"
+          class="px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 text-xs font-extrabold flex items-center gap-1 shadow transition"
+        >
+          <span>📲</span>
+          <span>Cài app</span>
+        </button>
+        <a
+          href="tel:0985187117"
+          class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-bold flex items-center gap-1 shadow transition"
+        >
+          <span>📞</span>
+          <span>Gọi Thầy</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOAST THÔNG BÁO -->
+  <div id="toastBox" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] w-max pointer-events-none">
+    <div class="px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-xl border border-slate-700 flex items-center gap-2">
+      <span id="toastIcon">✅</span>
+      <span id="toastText">Đã sao chép!</span>
+    </div>
+  </div>
+
+  <!-- NỘI DUNG CHÍNH 4 TAB -->
+  <main class="flex-1 max-w-xl w-full mx-auto px-3 pt-3.5 pb-24 space-y-4">
+
+    <!-- ==================== TAB 1: TRANG CHỦ ==================== -->
+    <section id="tab-home" class="space-y-4">
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-4 shadow-lg border border-blue-900/60">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[11px] font-bold mb-2">
+          ÔN THI THỰC CHIẾN • B1, B2 &amp; C1
+        </span>
+        <h1 class="text-lg font-black leading-snug">
+          “Không học để thi — Mà học để lái được ngoài đường thật”
+        </h1>
+        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+          Chúc các bạn học viên ôn tập thật tốt, giữ vững tâm lý tự tin, thi đỗ điểm cao ngay từ lần đầu và luôn lái xe an toàn trên mọi nẻo đường!
+        </p>
+      </div>
+
+      <!-- Hướng dẫn cài app nhanh -->
+      <div class="rounded-3xl bg-gradient-to-br from-blue-50 via-white to-amber-50 p-4 border-2 border-blue-200 shadow-sm space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-md bg-blue-600 text-white text-[10px] font-black uppercase tracking-wide mb-1">
+              Mở nhanh như App thật
+            </span>
+            <h2 class="font-black text-sm text-slate-900">
+              📲 Đưa app ra màn hình điện thoại (có logo Thầy Hà)
+            </h2>
+          </div>
+          <button type="button" onclick="openPinModal()" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-900 text-amber-300 text-[11px] font-extrabold active:scale-95 transition">
+            Xem to
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5 bg-slate-200/80 p-1 rounded-2xl">
+          <button type="button" id="homePinTab-ios" onclick="switchHomePinTab('ios')" class="py-2 rounded-xl text-xs font-black bg-white text-slate-900 shadow-sm transition">
+            🍎 iPhone (Safari)
+          </button>
+          <button type="button" id="homePinTab-android" onclick="switchHomePinTab('android')" class="py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+            🤖 Android (Chrome)
+          </button>
+        </div>
+
+        <div id="homePinContent-ios" class="rounded-2xl bg-white p-3 border border-blue-100 space-y-1.5 text-xs text-slate-800 leading-relaxed">
+          <div class="flex items-start gap-2"><span class="w-5 h-5 rounded-full bg-blue-600 text-white font-black text-[11px] flex items-center justify-center shrink-0 mt-0.5">1</span><span>Mở link bằng trình duyệt <b>Safari</b>.</span></div>
+          <div class="flex items-start gap-2"><span class="w-5 h-5 rounded-full bg-blue-600 text-white font-black text-[11px] flex items-center justify-center shrink-0 mt-0.5">2</span><span>Chạm nút <b>Chia sẻ</b> (ô vuông mũi tên lên).</span></div>
+          <div class="flex items-start gap-2"><span class="w-5 h-5 rounded-full bg-blue-600 text-white font-black text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span><span>Chọn <b>“Thêm vào MH chính”</b> → Bấm <b>Thêm</b>.</span></div>
+        </div>
+
+        <div id="homePinContent-android" class="hidden rounded-2xl bg-white p-3 border border-emerald-100 space-y-1.5 text-xs text-slate-800 leading-relaxed">
+          <div class="flex items-start gap-2"><span class="w-5 h-5 rounded-full bg-emerald-600 text-white font-black text-[11px] flex items-center justify-center shrink-0 mt-0.5">1</span><span>Mở link bằng trình duyệt <b>Chrome</b>.</span></div>
+          <div class="flex items-start gap-2"><span class="w-5 h-5 rounded-full bg-emerald-600 text-white font-black text-[11px] flex items-center justify-center shrink-0 mt-0.5">2</span><span>Chạm dấu <b>3 chấm (⋮)</b> góc trên bên phải.</span></div>
+          <div class="flex items-start gap-2"><span class="w-5 h-5 rounded-full bg-emerald-600 text-white font-black text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span><span>Chọn <b>“Thêm vào màn hình chính”</b> → Bấm <b>Thêm</b>.</span></div>
+        </div>
+      </div>
+
+      <!-- Các ô vào nhanh -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="switchTab('theory', 'bank')" class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-blue-400 active:scale-[0.98] text-left transition">
+          <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg font-bold mb-2">🎯</div>
+          <div class="font-extrabold text-sm text-slate-900">80 Câu Hay Sai</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Điểm liệt &amp; hình SVG</div>
+        </button>
+
+        <button type="button" onclick="switchTab('theory', 'exam')" class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-blue-400 active:scale-[0.98] text-left transition">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-lg font-bold mb-2">📝</div>
+          <div class="font-extrabold text-sm text-slate-900">Thi Thử Đề (25 Câu)</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Chấm điểm &amp; xem câu sai</div>
+        </button>
+
+        <button type="button" onclick="switchTab('sim')" class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-indigo-400 active:scale-[0.98] text-left transition">
+          <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-lg font-bold mb-2">🎬</div>
+          <div class="font-extrabold text-sm text-slate-900">Mô Phỏng 120 TH</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Trắc nghiệm 6 chương</div>
+        </button>
+
+        <button type="button" onclick="switchTab('yard', 'b2')" class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-emerald-400 active:scale-[0.98] text-left transition">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg font-bold mb-2">🛣️</div>
+          <div class="font-extrabold text-sm text-slate-900">Sa Hình B2, B1 &amp; C1</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Đúng 11 bài &amp; lưu ý C1</div>
+        </button>
+
+        <button type="button" onclick="switchTab('yard', 'road')" class="col-span-2 p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-amber-400 active:scale-[0.98] text-left transition flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-bold shrink-0">🚘</div>
+          <div>
+            <div class="font-extrabold text-sm text-slate-900">Đường Trường B2 &amp; C1 (5 Bước)</div>
+            <div class="text-[11px] text-slate-500">Có sẵn câu chào sát hạch viên &amp; lưu ý thực tế</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Chia sẻ nhanh -->
+      <div class="rounded-3xl bg-white p-4 border border-slate-200 shadow-sm space-y-3">
+        <div>
+          <h3 class="font-extrabold text-sm text-slate-900">📤 Chia Sẻ App Cho Bạn Cùng Lớp Thi</h3>
+          <p class="text-[11px] text-slate-500">Gửi nhanh qua Zalo, Facebook, Messenger hoặc sao chép link</p>
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" onclick="shareApp('zalo')" class="py-2.5 px-1 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-bold text-xs flex flex-col items-center gap-1 active:scale-95 transition">
+            <span class="text-base">💬</span><span>Zalo</span>
+          </button>
+          <button type="button" onclick="shareApp('facebook')" class="py-2.5 px-1 rounded-2xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 font-bold text-xs flex flex-col items-center gap-1 active:scale-95 transition">
+            <span class="text-base">📘</span><span>Facebook</span>
+          </button>
+          <button type="button" onclick="shareApp('messenger')" class="py-2.5 px-1 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 font-bold text-xs flex flex-col items-center gap-1 active:scale-95 transition">
+            <span class="text-base">⚡</span><span>Messenger</span>
+          </button>
+          <button type="button" onclick="shareApp('copy')" class="py-2.5 px-1 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold text-xs flex flex-col items-center gap-1 active:scale-95 transition">
+            <span class="text-base">🔗</span><span>Copy Link</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Liên hệ bổ túc -->
+      <div class="rounded-3xl bg-gradient-to-br from-amber-500 to-orange-600 text-white p-4 shadow-lg space-y-2.5">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-950/25 text-white text-[10px] font-extrabold uppercase tracking-wider">
+          KÈM 1-1 TẠI LONG BIÊN &amp; HÀ NỘI
+        </span>
+        <h3 class="text-base font-black leading-snug">Cần Bổ Túc Sa Hình &amp; Đường Phố Thực Tế?</h3>
+        <p class="text-xs text-amber-50 leading-relaxed">
+          Liên hệ trực tiếp Thầy Hà để tập chắc tay trước ngày thi hoặc bổ túc 1 kèm 1 sau khi nhận bằng.
+        </p>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <a href="tel:0985187117" class="py-2.5 px-3 rounded-2xl bg-slate-950 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow">
+            <span>📞</span><span>0985 187 117</span>
+          </a>
+          <a href="https://zalo.me/0985187117" target="_blank" rel="noopener" class="py-2.5 px-3 rounded-2xl bg-white text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow">
+            <span>💬</span><span>Nhắn Zalo Thầy</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LÝ THUYẾT ==================== -->
+    <section id="tab-theory" class="hidden space-y-3.5">
+      <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+        <button type="button" id="subbtn-bank" onclick="setTheorySubTab('bank')" class="py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition bg-slate-900 text-white">
+          80 Câu Hay Sai
+        </button>
+        <button type="button" id="subbtn-tips" onclick="setTheorySubTab('tips')" class="py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition text-slate-600 hover:bg-slate-100">
+          7 Nhóm Mẹo
+        </button>
+        <button type="button" id="subbtn-exam" onclick="setTheorySubTab('exam')" class="py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition text-slate-600 hover:bg-slate-100">
+          Thi Thử Đề
+        </button>
+      </div>
+
+      <!-- 2A. 80 Câu Hay Sai -->
+      <div id="theory-bank" class="space-y-3">
+        <div id="topicFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        <div class="flex items-center justify-between px-1 text-xs">
+          <span id="questionCounterText" class="font-bold text-slate-600">Câu 1/80</span>
+          <button type="button" onclick="toggleWrongBook()" class="px-2.5 py-1 rounded-xl bg-rose-100 text-rose-700 font-extrabold flex items-center gap-1">
+            <span>📌 Sổ câu sai:</span>
+            <span id="wrongCountBadge">0</span>
+          </button>
+        </div>
+        <div id="questionCard" class="rounded-3xl bg-white p-4 border border-slate-200 shadow-sm space-y-3"></div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="prevQuestion()" class="py-3 rounded-2xl bg-white border border-slate-300 text-slate-800 font-extrabold text-xs active:scale-95 transition">← Câu trước</button>
+          <button type="button" onclick="nextQuestion()" class="py-3 rounded-2xl bg-blue-600 text-white font-extrabold text-xs shadow active:scale-95 transition">Câu tiếp theo →</button>
+        </div>
+      </div>
+
+      <!-- 2B. 7 Nhóm Mẹo -->
+      <div id="theory-tips" class="hidden space-y-3">
+        <div class="rounded-2xl bg-white p-3 border border-slate-200 shadow-sm flex items-center gap-2">
+          <input id="tipSearchInput" type="text" oninput="renderTips()" placeholder="🔍 Tìm mẹo: biển báo, tốc độ, cự ly, công an..." class="flex-1 px-3 py-2 rounded-xl bg-slate-100 text-xs focus:outline-none focus:bg-white focus:ring-2 focus:ring-blue-500" />
+          <button type="button" onclick="changeTipFontSize(-1)" class="w-9 h-9 rounded-xl bg-slate-100 font-black text-slate-700 text-xs">A-</button>
+          <button type="button" onclick="changeTipFontSize(1)" class="w-9 h-9 rounded-xl bg-slate-900 font-black text-white text-xs">A+</button>
+        </div>
+        <div id="tipsContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- 2C. Thi Thử Đề (25 câu ngẫu nhiên từ 80 câu) -->
+      <div id="theory-exam" class="hidden space-y-3">
+        <div id="examIntroCard" class="rounded-3xl bg-white p-5 border border-slate-200 shadow-sm text-center space-y-3">
+          <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-700 mx-auto flex items-center justify-center text-2xl font-black">📝</div>
+          <h2 class="text-base font-black text-slate-900">Đề Thi Thử Sát Hạch (25 Câu)</h2>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Bốc ngẫu nhiên <b>25 câu</b> từ kho <b>80 câu hay sai</b> (có 3 câu điểm liệt). Thời gian làm bài <b>18 phút</b>. Đạt khi đúng <b>≥ 22/25</b> và không sai câu điểm liệt.
+          </p>
+          <button type="button" onclick="startMockExam()" class="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow active:scale-95 transition">
+            🚀 Bắt Đầu Làm Đề 25 Câu
+          </button>
+        </div>
+
+        <div id="examActiveBox" class="hidden space-y-3">
+          <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-bold">
+            <span id="examProgressText">Câu 1/25</span>
+            <span id="examTimerText" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-black">18:00</span>
+          </div>
+          <div id="examQuestionArea" class="rounded-3xl bg-white p-4 border border-slate-200 shadow-sm space-y-3"></div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="prevExamQuestion()" class="py-3 rounded-2xl bg-white border border-slate-300 text-slate-800 font-bold text-xs">← Câu trước</button>
+            <button type="button" onclick="nextExamQuestion()" class="py-3 rounded-2xl bg-blue-600 text-white font-bold text-xs">Câu tiếp →</button>
+          </div>
+          <button type="button" onclick="submitMockExam()" class="w-full py-3 rounded-2xl bg-emerald-600 text-white font-extrabold text-xs shadow">
+            ✅ Nộp Bài &amp; Xem Kết Quả
+          </button>
+        </div>
+
+        <div id="examResultBox" class="hidden rounded-3xl bg-white p-4 border border-slate-200 shadow-sm space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MÔ PHỎNG ==================== -->
+    <section id="tab-sim" class="hidden space-y-3.5">
+      <div class="rounded-3xl bg-slate-900 text-white p-4 shadow-md space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/30 text-indigo-200 text-[10px] font-bold">MÔ PHỎNG 120 TÌNH HUỐNG (TRẮC NGHIỆM)</span>
+          <span id="simCounterBadge" class="text-xs font-extrabold text-amber-300 shrink-0">1/18</span>
+        </div>
+        <h2 class="text-base font-black">Nhận Diện Nguy Hiểm &amp; Chọn Đáp Án Đúng</h2>
+        <p class="text-xs text-slate-300 leading-relaxed">Đọc tình huống giao thông theo từng chương và chọn phương án xử lý an toàn, đúng luật nhất.</p>
+      </div>
+
+      <!-- Bộ lọc 6 chương mô phỏng -->
+      <div id="simChapterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <div class="rounded-3xl bg-white p-4 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span id="simChapterBadge" class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-[10px] font-extrabold uppercase tracking-wide"></span>
+          <span id="simSceneTag" class="text-[11px] font-bold text-slate-500"></span>
+        </div>
+        <h3 id="simTitle" class="font-extrabold text-sm text-slate-900 leading-snug"></h3>
+        <div class="rounded-2xl bg-gradient-to-b from-sky-900 via-slate-800 to-slate-900 p-4 text-center text-white space-y-2 border border-slate-700">
+          <div id="simEmoji" class="text-4xl py-1"></div>
+          <p id="simDesc" class="text-xs text-slate-200 leading-relaxed"></p>
+        </div>
+        <div id="simOptionsBox" class="space-y-2"></div>
+        <div id="simExplainBox" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-1">
+          <div class="font-extrabold text-emerald-800">💡 Giải thích tình huống nguy hiểm:</div>
+          <p id="simExplainText" class="leading-relaxed"></p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="prevSim()" class="py-2.5 rounded-2xl bg-slate-100 text-slate-800 font-bold text-xs active:scale-95 transition">← Tình huống trước</button>
+          <button type="button" onclick="nextSim()" class="py-2.5 rounded-2xl bg-slate-900 text-white font-bold text-xs active:scale-95 transition">Tình huống tiếp →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SA HÌNH & ĐƯỜNG TRƯỜNG ==================== -->
+    <section id="tab-yard" class="hidden space-y-3.5">
+      <div class="grid grid-cols-5 gap-1 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+        <button type="button" id="yardbtn-b2" onclick="setYardMode('b2')" class="py-2 px-0.5 rounded-xl text-[10px] font-extrabold bg-slate-900 text-white transition">B2</button>
+        <button type="button" id="yardbtn-b1" onclick="setYardMode('b1')" class="py-2 px-0.5 rounded-xl text-[10px] font-extrabold text-slate-600 hover:bg-slate-100 transition">B1</button>
+        <button type="button" id="yardbtn-c1" onclick="setYardMode('c1')" class="py-2 px-0.5 rounded-xl text-[10px] font-extrabold text-slate-600 hover:bg-slate-100 transition">C1</button>
+        <button type="button" id="yardbtn-road" onclick="setYardMode('road')" class="py-2 px-0.5 rounded-xl text-[10px] font-extrabold text-slate-600 hover:bg-slate-100 transition">Đ.Trường</button>
+        <button type="button" id="yardbtn-wait" onclick="setYardMode('wait')" class="py-2 px-0.5 rounded-xl text-[10px] font-extrabold text-slate-600 hover:bg-slate-100 transition">Chờ 60s</button>
+      </div>
+
+      <!-- 4A. SA HÌNH B2 -->
+      <div id="yard-b2" class="space-y-3">
+        <div class="rounded-3xl bg-gradient-to-br from-slate-900 to-blue-950 text-white p-4 space-y-2 shadow">
+          <div class="flex items-center justify-between flex-wrap gap-1">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">BÀI THI SA HÌNH BẰNG B2</span>
+            <span class="text-[11px] font-bold text-amber-300">18 phút • Đi theo mũi tên</span>
+          </div>
+          <h3 class="font-black text-sm">*** Lưu ý:</h3>
+          <ul class="space-y-1.5 text-xs text-slate-100 leading-relaxed">
+            <li>• Đạp hết hành trình côn để xe trôi theo quán tính, chỉ kiểm soát chân phanh để dừng đúng điểm.</li>
+            <li>• Đi <b class="text-amber-300">làn số 1</b>: căn điểm giữa tay nắm cửa bên lái. Đi <b class="text-amber-300">làn số 2</b>: căn bên phải.</li>
+            <li class="p-2 rounded-xl bg-rose-600/35 border border-rose-400/50">• <b>Tuyệt đối:</b> không đang làn 1 chuyển sang làn 2 (<b class="text-amber-300">loại trực tiếp</b>).</li>
+          </ul>
+        </div>
+        <div id="saHinhB2List" class="space-y-2.5"></div>
+        <div class="rounded-3xl bg-rose-50 border-2 border-rose-300 p-4 space-y-2 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-black text-sm text-rose-900">🚨 TÌNH HUỐNG BẤT NGỜ</h4>
+            <span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-black animate-blink-d">CHỮ D NHẤP NHÁY</span>
+          </div>
+          <ul class="space-y-1 text-xs text-rose-950 leading-relaxed pl-1">
+            <li>• Trước bài dừng xe nơi giao với đường sắt.</li>
+            <li>• Sau bài thay đổi số trên đường bằng.</li>
+            <li>• Trước bài kết thúc.</li>
+          </ul>
+          <div class="p-2.5 rounded-2xl bg-white border border-rose-200 text-xs text-slate-900">
+            <b>Còi hú:</b> Phanh xe, nhấn đèn cảnh báo → Chờ sau tiếng <b>Tu</b>, tắt đèn đi tiếp.
+          </div>
+        </div>
+      </div>
+
+      <!-- 4B. SA HÌNH B1 -->
+      <div id="yard-b1" class="hidden space-y-3">
+        <div class="rounded-3xl bg-gradient-to-br from-emerald-900 to-teal-950 text-white p-4 space-y-2 shadow">
+          <div class="flex items-center justify-between flex-wrap gap-1">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">BÀI THI SA HÌNH BẰNG B1 (SỐ TỰ ĐỘNG)</span>
+            <span class="text-[11px] font-bold text-emerald-200">18 phút • Đi theo mũi tên</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-emerald-50 leading-relaxed">
+            <li>• Làn 1 căn tay nắm cửa bên lái; làn 2 căn bên phải. <b>Cấm chuyển làn 1 sang làn 2</b>.</li>
+            <li>• Chỉ dùng 1 chân phải chuyển qua lại giữa phanh và ga, đi số <b>D</b>, lùi số <b>R</b>.</li>
+          </ul>
+        </div>
+        <div id="saHinhB1List" class="space-y-2.5"></div>
+      </div>
+
+      <!-- 4B2. SA HÌNH C1 -->
+      <div id="yard-c1" class="hidden space-y-3">
+        <div class="rounded-3xl bg-gradient-to-br from-amber-900 via-orange-950 to-slate-900 text-white p-4 space-y-2 shadow">
+          <div class="flex items-center justify-between flex-wrap gap-1">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">BÀI THI SA HÌNH HẠNG C1</span>
+            <span class="text-[11px] font-bold text-amber-200">Xe tải nhẹ • Số sàn</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-amber-50 leading-relaxed">
+            <li>• Áp dụng đúng trình tự các bài sa hình cơ bản như B2 nhưng chú ý kích thước xe tải nhẹ dài và rộng hơn xe con.</li>
+            <li>• Luôn giữ tốc độ chậm bằng côn &amp; rà phanh chủ động, không để chết máy hoặc quá tốc độ.</li>
+          </ul>
+        </div>
+        <div id="saHinhC1List" class="space-y-2.5"></div>
+      </div>
+
+      <!-- 4C. ĐƯỜNG TRƯỜNG B2 & C1 -->
+      <div id="yard-road" class="hidden space-y-3">
+        <div class="rounded-3xl bg-gradient-to-br from-indigo-950 to-slate-900 text-white p-4 shadow">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">ĐƯỜNG TRƯỜNG B2 &amp; C1 — 5 BƯỚC RÚT GỌN</span>
+        </div>
+        <div id="duongTruongList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- 4D. PHÒNG CHỜ THI 60S -->
+      <div id="yard-wait" class="hidden space-y-3">
+        <div class="rounded-3xl bg-slate-900 text-white p-4 text-center space-y-2.5 shadow">
+          <h3 class="font-black text-base">⏱️ Phòng Chờ Sân Thi 60 Giây</h3>
+          <div id="waitTimerDisplay" class="text-5xl font-black text-amber-400 tracking-tight py-1">60</div>
+          <div class="flex items-center justify-center gap-2">
+            <button type="button" onclick="startWaitTimer()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-xs shadow">▶ Bắt đầu 60s</button>
+            <button type="button" onclick="resetWaitTimer()" class="px-4 py-2 rounded-xl bg-slate-700 text-white font-bold text-xs">↺ Đặt lại</button>
+          </div>
+        </div>
+        <div id="waitRoomTabs" class="grid grid-cols-2 gap-2"></div>
+        <div id="waitRoomContent" class="rounded-3xl bg-white p-4 border border-slate-200 shadow-sm text-xs text-slate-800 leading-relaxed space-y-2"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 shadow-lg">
+    <div class="max-w-xl mx-auto grid grid-cols-4 py-1.5 px-1">
+      <button type="button" onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-blue-600 font-extrabold transition">
+        <span class="text-lg leading-none mb-1">🏠</span><span class="text-[11px]">Trang chủ</span>
+      </button>
+      <button type="button" onclick="switchTab('theory')" id="nav-theory" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 font-bold transition">
+        <span class="text-lg leading-none mb-1">📚</span><span class="text-[11px]">Lý thuyết</span>
+      </button>
+      <button type="button" onclick="switchTab('sim')" id="nav-sim" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 font-bold transition">
+        <span class="text-lg leading-none mb-1">🎬</span><span class="text-[11px]">Mô phỏng</span>
+      </button>
+      <button type="button" onclick="switchTab('yard')" id="nav-yard" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 font-bold transition">
+        <span class="text-lg leading-none mb-1">🚘</span><span class="text-[11px]">Sa hình</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL HƯỚNG DẪN CÀI APP -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+    <div class="w-full max-w-md rounded-3xl bg-white p-5 shadow-2xl space-y-4 border border-slate-200 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📲</span>
+          <div>
+            <h3 class="font-black text-base text-slate-900">Đưa App Ra Màn Hình Điện Thoại</h3>
+            <p class="text-[11px] text-slate-500">Học Lái Xe Ko Khó — Thầy Hà Long Biên</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePinModal()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 font-black text-sm">✕</button>
+      </div>
+      <div class="space-y-3 text-xs text-slate-800 leading-relaxed">
+        <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 space-y-1.5">
+          <div class="font-extrabold text-blue-900">🍎 Dành cho iPhone (Safari):</div>
+          <p>1. Mở link web bằng trình duyệt <b>Safari</b>.</p>
+          <p>2. Chạm nút <b>Chia sẻ</b> (ô vuông mũi tên lên).</p>
+          <p>3. Chọn <b>“Thêm vào MH chính”</b> → Bấm <b>Thêm</b>.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1.5">
+          <div class="font-extrabold text-emerald-900">🤖 Dành cho Android (Chrome):</div>
+          <p>1. Mở link web bằng trình duyệt <b>Chrome</b>.</p>
+          <p>2. Chạm dấu <b>3 chấm (⋮)</b> góc trên bên phải.</p>
+          <p>3. Chọn <b>“Thêm vào màn hình chính”</b> → Bấm <b>Thêm</b>.</p>
+        </div>
+      </div>
+      <button type="button" onclick="closePinModal()" class="w-full py-3 rounded-2xl bg-slate-900 text-white font-extrabold text-xs">Đã hiểu</button>
+    </div>
+  </div>
+
+  <script>
+    // ==================== BIẾN TRẠNG THÁI TOÀN CỤC ====================
+    let currentTopic = 'all';
+    let showWrongOnly = false;
+    let currentQuestionIndex = 0;
+    let selectedOptionIndex = null;
+    let wrongQuestionIds = [];
+    try {
+      const saved = localStorage.getItem('hlx_wrong_ids');
+      if (saved) wrongQuestionIds = JSON.parse(saved) || [];
+    } catch (e) { wrongQuestionIds = []; }
+
+    let tipFontSize = 13;
+
+    let examQuestions = [];
+    let examAnswers = {};
+    let examIndex = 0;
+    let examSecondsLeft = 1080;
+    let examTimerInterval = null;
+
+    let currentSimChapter = 'all';
+    let currentSimIndex = 0;
+    let simSelectedIndex = null;
+
+    let waitSecondsLeft = 60;
+    let waitTimerInterval = null;
+    let toastTimeout = null;
+
+    // ==================== HÀM TIỆN ÍCH AN TOÀN ====================
+    function showToast(text, icon) {
+      try {
+        const box = document.getElementById('toastBox');
+        const txt = document.getElementById('toastText');
+        const ic = document.getElementById('toastIcon');
+        if (!box || !txt || !ic) return;
+        ic.textContent = icon || '✅';
+        txt.textContent = text || '';
+        box.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          box.classList.add('hidden');
+        }, 2600);
+      } catch (e) {}
+    }
+
+    function openPinModal() {
+      try {
+        const modal = document.getElementById('pinModal');
+        if (modal) modal.classList.remove('hidden');
+      } catch (e) {}
+    }
+
+    function closePinModal() {
+      try {
+        const modal = document.getElementById('pinModal');
+        if (modal) modal.classList.add('hidden');
+      } catch (e) {}
+    }
+
+    function switchHomePinTab(os) {
+      try {
+        const isIos = os === 'ios';
+        const iosTab = document.getElementById('homePinTab-ios');
+        const andTab = document.getElementById('homePinTab-android');
+        const iosContent = document.getElementById('homePinContent-ios');
+        const andContent = document.getElementById('homePinContent-android');
+        if (iosTab && andTab && iosContent && andContent) {
+          iosTab.className = isIos
+            ? 'py-2 rounded-xl text-xs font-black bg-white text-slate-900 shadow-sm transition'
+            : 'py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+          andTab.className = !isIos
+            ? 'py-2 rounded-xl text-xs font-black bg-white text-slate-900 shadow-sm transition'
+            : 'py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+          iosContent.classList.toggle('hidden', !isIos);
+          andContent.classList.toggle('hidden', isIos);
+        }
+      } catch (e) {}
+    }
+
+    // ==================== DỮ LIỆU ====================
+    const QUESTION_TOPICS = [
+      { id: 'all' }, { id: 'liet' }, { id: 'tocdo' }, { id: 'bienbao' },
+      { id: 'rap' }, { id: 'nhanh' }, { id: 'tinhtoan' }, { id: 'congan' }
+    ];
+
+    const SIM_CHAPTERS = [
+      { id: 'all', name: 'Tất cả' },
+      { id: 'c1', name: 'Ch.1 Đô thị (1-29)' },
+      { id: 'c2', name: 'Ch.2 Ngoài ĐT (30-43)' },
+      { id: 'c3', name: 'Ch.3 Cao tốc (44-63)' },
+      { id: 'c4', name: 'Ch.4 Đường núi (64-73)' },
+      { id: 'c5', name: 'Ch.5 Quốc lộ (74-90)' },
+      { id: 'c6', name: 'Ch.6 Tai nạn (91-120)' }
+    ];
+
+    const SIM_SCENARIOS = [
+      { id: 1, ch: 'c1', chName: 'Ch.1 Đô thị', tag: 'TH #1 • 40 km/h', title: 'Người đi bộ bước ra từ sau xe tải đang đỗ', emoji: '🚚 🚶‍♂️', desc: 'Xe tải lớn đỗ sát lề phải che khuất tầm nhìn, bất ngờ có người đi bộ đi ngang qua đầu xe.', options: ['Giữ nguyên tốc độ, bấm còi liên tục.', 'Giảm tốc độ, rà phanh và sẵn sàng dừng nhường người đi bộ.', 'Đánh lái gấp sang trái để tránh mà không quan sát gương.', 'Tăng tốc đi qua nhanh trước khi người đi bộ ra tới giữa đường.'], answer: 1, tip: 'Xe lớn đỗ che khuất tầm nhìn luôn tiềm ẩn nguy cơ người đi bộ cắt ngang. Giảm tốc và chủ động nhường đường là an toàn nhất.' },
+      { id: 2, ch: 'c1', chName: 'Ch.1 Đô thị', tag: 'TH #8 • 40 km/h', title: 'Xe đạp cắt ngang tại ngã tư không có đèn tín hiệu', emoji: '🚲 ↘️ 🚗', desc: 'Khi tiến gần giao lộ khu dân cư, một người đi xe đạp từ đường nhánh bên trái lao ra.', options: ['Bấm còi to và tăng ga vượt trước đầu xe đạp.', 'Giảm tốc độ, quan sát và nhường đường cho xe đạp qua giao lộ.', 'Phanh gấp hết cỡ ngay giữa giao lộ.', 'Đánh lái sang phải đi lên vỉa hè.'], answer: 1, tip: 'Tại giao lộ khu dân cư không đèn tín hiệu, phải chủ động giảm tốc, quan sát hai phía và nhường cho phương tiện thô sơ đi vào giao lộ trước.' },
+      { id: 3, ch: 'c1', chName: 'Ch.1 Đô thị', tag: 'TH #14 • 35 km/h', title: 'Xe đỗ ven đường bất ngờ mở cửa', emoji: '🚙 🚪', desc: 'Đang đi sát dãy ô tô đỗ bên phải phố hẹp, cửa lái của xe phía trước có dấu hiệu hé mở.', options: ['Giữ nguyên tốc độ và khoảng cách sát xe đỗ.', 'Chủ động giảm tốc độ, quan sát gương trái và giữ khoảng cách an toàn tránh cửa xe.', 'Đánh lái sát sang làn ngược chiều để vượt nhanh.', 'Bấm còi kéo dài rồi chạy sát cửa xe.'], answer: 1, tip: 'Cửa xe mở đột ngột rất dễ gây va chạm nghiêm trọng. Luôn đi cách xe đỗ tối thiểu 1m, giảm tốc và sẵn sàng phanh khi thấy đèn sáng hoặc cửa hé.' },
+      { id: 4, ch: 'c2', chName: 'Ch.2 Ngoài ĐT', tag: 'TH #30 • 50 km/h', title: 'Đàn gia súc đi ngang qua đường ngoài khu dân cư', emoji: '🐄 🛣️ 🚗', desc: 'Trên đoạn đường vắng ngoài đô thị, phía trước có đàn bò đang băng qua mặt đường.', options: ['Bấm còi inh ỏi để dọa đàn bò chạy nhanh.', 'Giảm tốc độ, dừng lại chờ đàn gia súc qua hết mới đi tiếp.', 'Luồn lách giữa các con vật với tốc độ cao.', 'Đánh lái xuống lề đất bên phải vượt qua.'], answer: 1, tip: 'Bấm còi mạnh khiến gia súc hoảng loạn chạy loạn xạ, dễ lao vào xe. Cách xử lý đúng là giảm tốc từ xa và nhường đường an toàn.' },
+      { id: 5, ch: 'c2', chName: 'Ch.2 Ngoài ĐT', tag: 'TH #35 • 60 km/h', title: 'Xe khách phía trước phanh gấp nhường đường', emoji: '🚌 🔴 🚙', desc: 'Đang bám sau xe khách ngoài đô thị, đèn phanh đỏ phía sau xe khách bật sáng liên tục.', options: ['Bám sát đuôi xe khách hơn để khỏi bị xe khác chèn.', 'Giảm tốc độ, giữ khoảng cách an toàn và sẵn sàng dừng xe.', 'Đánh lái vượt ngay sang trái dù tầm nhìn phía trước bị che khuất.', 'Nháy đèn pha liên tục thúc xe khách đi.'], answer: 1, tip: 'Khi xe lớn phía trước phanh gấp, tầm nhìn phía trước bị chắn hoàn toàn. Tuyệt đối không vượt mù mà phải giảm tốc và giữ khoảng cách phanh.' },
+      { id: 6, ch: 'c2', chName: 'Ch.2 Ngoài ĐT', tag: 'TH #41 • 55 km/h', title: 'Xe máy tạt đầu rẽ trái tại giao lộ đường nông thôn', emoji: '🛵 ↙️ 🚘', desc: 'Xe máy đi phía trước bên phải bất ngờ bật xi-nhan và cắt ngang sang trái ngay trước đầu ô tô.', options: ['Tăng tốc vượt trước khi xe máy rẽ.', 'Giảm tốc độ, phanh chủ động và nhường cho xe máy chuyển hướng.', 'Đi sát vào hông xe máy để ép xe đi thẳng.', 'Đánh lái gấp sang phải vào bụi cây ven đường.'], answer: 1, tip: 'Xe máy rẽ trái đột ngột là tình huống cực kỳ nguy hiểm trên đường ngoài đô thị. Giảm tốc độ sớm giúp tránh va chạm hông xe.' },
+      { id: 7, ch: 'c3', chName: 'Ch.3 Cao tốc', tag: 'TH #44 • 90 km/h', title: 'Xe con từ làn trong đột ngột chuyển làn nhập cao tốc', emoji: '🚗 ↪️ 🛣️', desc: 'Đang chạy trên cao tốc tốc độ cao, một xe con phía trước bên phải bật xi-nhan ép sát nhập vào làn của bạn.', options: ['Tăng ga chặn đầu không cho xe kia nhập làn.', 'Nhẹ nhàng giảm tốc độ, giữ vững tay lái và tạo khoảng cách an toàn.', 'Đánh lái đột ngột sang làn trái mà không kiểm tra gương.', 'Bóp còi giữ nguyên tốc độ 90 km/h.'], answer: 1, tip: 'Trên cao tốc tốc độ cao, đánh lái gấp rất dễ lật xe hoặc gây tai nạn liên hoàn. Hãy giảm tốc có kiểm soát và quan sát gương kỹ.' },
+      { id: 8, ch: 'c3', chName: 'Ch.3 Cao tốc', tag: 'TH #52 • 100 km/h', title: 'Xe phía trước bật đèn cảnh báo do sự cố', emoji: '🚙 ⚠️ 🛣️', desc: 'Xe đi cùng làn phía trước giảm tốc rất nhanh và bật đèn khẩn cấp (hazard) do gặp sự cố.', options: ['Chờ đến sát đuôi xe mới đạp phanh hết cỡ.', 'Sớm giảm tốc, bật đèn cảnh báo, quan sát gương và chuyển làn an toàn.', 'Chạy sang làn dừng khẩn cấp để vượt tốc độ cao.', 'Dừng hẳn xe ngay trên làn tốc độ cao và rời khỏi xe.'], answer: 1, tip: 'Phát hiện xe sự cố từ xa trên cao tốc cần giảm tốc sớm để xe sau có thời gian phản ứng, đồng thời quan sát kỹ trước khi chuyển làn.' },
+      { id: 9, ch: 'c3', chName: 'Ch.3 Cao tốc', tag: 'TH #60 • 80 km/h', title: 'Xe tải đi chậm lấn sang làn tốc độ cao', emoji: '🚛 ↗️ 🚗', desc: 'Trên đoạn đường cao tốc có dải phân cách, xe tải phía trước bất ngờ lấn vạch sang làn của bạn.', options: ['Cố lách vào khe hẹp giữa xe tải và dải phân cách.', 'Giảm tốc độ, giữ khoảng cách an toàn và chờ xe tải ổn định làn.', 'Chạy sát đuôi xe tải và nháy đèn liên tục.', 'Đánh lái gấp sang làn dừng khẩn cấp.'], answer: 1, tip: 'Tuyệt đối không luồn lách vào khoảng trống hẹp cạnh xe tải lớn vì điểm mù của xe tải rất rộng.' },
+      { id: 10, ch: 'c4', chName: 'Ch.4 Đường núi', tag: 'TH #64 • 45 km/h', title: 'Xe ngược chiều lấn làn ngay khúc cua khuất tầm nhìn', emoji: '🚛 ⚡ 🚗', desc: 'Đang ôm cua lên dốc trên đường đèo hẹp, một xe khách đi ngược chiều lấn hẳn sang làn của bạn.', options: ['Giữ nguyên tốc độ và đi sát vạch tim đường.', 'Giảm tốc độ tối đa, bám sát lề phải theo hướng đi của mình.', 'Đánh lái sang làn bên trái để né ngược lại.', 'Dừng hẳn xe ngay giữa tim đường.'], answer: 1, tip: 'Ở khúc cua đường núi, phải giảm tốc trước khi vào cua và luôn giữ phần đường bên phải của mình.' },
+      { id: 11, ch: 'c4', chName: 'Ch.4 Đường núi', tag: 'TH #68 • 40 km/h', title: 'Xuống dốc đèo dài có biển báo nguy hiểm', emoji: '⛰️ ⚠️ 🚙', desc: 'Trước mặt là đoạn đổ đèo dài, dốc cao và nhiều khúc cua tay áo liên tiếp.', options: ['Về số N (mo) cho xe trôi tự do để tiết kiệm xăng.', 'Dùng số thấp (phanh động cơ) kết hợp rà phanh ngắt quãng.', 'Giữ chân phanh liên tục từ đỉnh dốc xuống chân dốc.', 'Tăng tốc thật nhanh để qua dốc sớm.'], answer: 1, tip: 'Đạp phanh liên tục gây quá nhiệt và mất phanh; về số N cực kỳ nguy hiểm. Phải phanh bằng động cơ (số thấp).' },
+      { id: 12, ch: 'c4', chName: 'Ch.4 Đường núi', tag: 'TH #72 • 35 km/h', title: 'Đường đèo có sương mù dày đặc, tầm nhìn dưới 20m', emoji: '🌫️ 🚘', desc: 'Trời sương mù dày làm mờ kín kính lái khi đang leo đèo quanh co.', options: ['Bật đèn chiếu xa (pha) hết cỡ.', 'Bật đèn chiếu gần (cốt) hoặc đèn sương mù, giảm tốc độ và bám vạch kẻ đường.', 'Chạy nhanh theo xe phía trước cách 3m.', 'Tắt hết đèn để khỏi bị chói ngược lại.'], answer: 1, tip: 'Đèn pha sẽ bị sương mù phản xạ ngược gây lóa mắt. Luôn dùng đèn cốt/đèn sương mù và đi chậm.' },
+      { id: 13, ch: 'c5', chName: 'Ch.5 Quốc lộ', tag: 'TH #74 • 60 km/h', title: 'Xe container quay đầu ngang quốc lộ', emoji: '🚛 🔄 🚗', desc: 'Phía trước trên quốc lộ hai chiều, một xe container đang quay đầu chắn ngang gần hết cả hai làn.', options: ['Cố gắng lách qua đầu hoặc đuôi xe container.', 'Giảm tốc độ từ xa, dừng chờ an toàn cho xe container hoàn tất quay đầu.', 'Vượt sang lề đất bên phải tốc độ cao.', 'Bấm còi liên tục và giữ nguyên tốc độ.'], answer: 1, tip: 'Xe container quay đầu có bán kính vòng lớn và nhiều điểm mù. Tuyệt đối không lao qua phần hở trước hoặc sau xe.' },
+      { id: 14, ch: 'c5', chName: 'Ch.5 Quốc lộ', tag: 'TH #81 • 65 km/h', title: 'Trẻ em đuổi bóng chạy từ lề đường ra quốc lộ', emoji: '⚽ 🏃‍♂️ 🚘', desc: 'Bên lề đường quốc lộ qua khu dân cư có nhóm trẻ em đang đá bóng, quả bóng lăn ra lòng đường.', options: ['Chờ thấy trẻ em bước ra mới bắt đầu đạp phanh.', 'Chủ động giảm tốc độ ngay khi thấy quả bóng lăn ra và sẵn sàng dừng xe.', 'Bấm còi thật to rồi giữ nguyên tốc độ.', 'Đánh lái gấp sang làn ngược chiều.'], answer: 1, tip: 'Quy tắc vàng: nơi có quả bóng lăn ra đường, khả năng rất cao sẽ có trẻ em chạy theo ngay sau đó.' },
+      { id: 15, ch: 'c5', chName: 'Ch.5 Quốc lộ', tag: 'TH #88 • 70 km/h', title: 'Xe máy đi ngược chiều ban đêm bật đèn pha chói mắt', emoji: '🏍️ 💡 🚗', desc: 'Trên quốc lộ ban đêm không có dải phân cách cứng, xe đối diện bật pha làm bạn khó quan sát.', options: ['Bật pha lại cho hai bên cùng sáng.', 'Giảm tốc độ, không nhìn thẳng vào nguồn sáng, bám sát lề phải và chuyển đèn cốt.', 'Tăng tốc đi thật nhanh qua đoạn chói.', 'Nhắm mắt vài giây rồi đánh lái theo cảm tính.'], answer: 1, tip: 'Khi bị chói đèn, hãy chuyển mắt nhìn chếch về phía lề đường bên phải và giảm tốc độ để đảm bảo an toàn.' },
+      { id: 16, ch: 'c6', chName: 'Ch.6 Tai nạn', tag: 'TH #91 • 60 km/h', title: 'Tránh xe tải mất phanh lao tới từ phía trước', emoji: '🚚 ❗ 🚗', desc: 'Phát hiện xe tải đi ngược chiều chạy mất kiểm soát, nháy đèn và lấn hẳn sang làn của bạn.', options: ['Giữ nguyên giữa làn để đòi quyền ưu tiên.', 'Giảm tốc độ, quan sát và chủ động tránh sát sang lề phải an toàn.', 'Đánh lái sang trái đâm trực diện vào làn ngược chiều.', 'Tăng tốc đối đầu.'], answer: 1, tip: 'Trong tình huống khẩn cấp mất kiểm soát từ xe ngược chiều, ưu tiên hàng đầu là giảm động năng va chạm và thoát về phía lề phải.' },
+      { id: 17, ch: 'c6', chName: 'Ch.6 Tai nạn', tag: 'TH #105 • 50 km/h', title: 'Đường trơn trượt trời mưa, xe trước mất lái xoay ngang', emoji: '🌧️ 🚙 🌀', desc: 'Trời mưa to mặt đường đọng nước, xe phía trước phanh gấp bị trượt bánh và xoay ngang đường.', options: ['Đạp phanh chết và đánh lái hết cỡ cùng lúc.', 'Nhả ga, rà phanh có kiểm soát, giữ khoảng cách xa và tìm hướng thoát an toàn.', 'Tăng tốc đánh lái lách sát đuôi xe đó.', 'Đóng chặt mắt và buông vô-lăng.'], answer: 1, tip: 'Mặt đường ướt giảm mạnh độ bám lốp; phanh đột ngột và bẻ lái gấp sẽ khiến xe của chính bạn mất lái theo.' },
+      { id: 18, ch: 'c6', chName: 'Ch.6 Tai nạn', tag: 'TH #118 • 45 km/h', title: 'Phía trước xảy ra va chạm giữa hai xe máy', emoji: '💥 🛵 🚘', desc: 'Tại giao lộ phía trước, hai xe máy vừa va chạm và ngã chắn ngang làn đường của bạn.', options: ['Chạy sát hiện trường rồi mới phanh.', 'Bật đèn cảnh báo nguy hiểm, giảm tốc và dừng cách hiện trường khoảng cách an toàn.', 'Vượt qua ngay qua giữa người bị nạn.', 'Quay đầu gấp không quan sát.'], answer: 1, tip: 'Khi gặp tai nạn phía trước, cần cảnh báo sớm cho xe đi sau bằng đèn hazard và giữ khoảng cách để không gây tai nạn thứ cấp.' }
+    ];
+
+    const BASE_BANK = [
+      // 1. ĐIỂM LIỆT & NGHIÊM CẤM (15 câu)
+      { t:'liet', l:1, q:'Hành vi nào bị nghiêm cấm khi điều khiển xe cơ giới?', o:['Lái xe khi trong máu hoặc hơi thở có nồng độ cồn.','Bật đèn cốt trong phố ban đêm.','Giảm tốc độ qua trường học.'], a:0, e:'Luật cấm tuyệt đối nồng độ cồn (mức 0) khi lái xe.', tip:'Điểm liệt: Thấy nồng độ cồn → bị nghiêm cấm.' },
+      { t:'liet', l:1, q:'Gặp xe ưu tiên đang phát tín hiệu đi làm nhiệm vụ phải làm gì?', o:['Tăng tốc chạy vượt qua.','Giảm tốc độ, tránh hoặc dừng sát lề phải nhường đường.','Giữ nguyên tốc độ đi đúng làn.'], a:1, e:'Bắt buộc giảm tốc, tránh hoặc dừng sát lề phải nhường xe ưu tiên.', tip:'Nhường sát lề phải cho xe ưu tiên.' },
+      { t:'liet', l:1, q:'Qua đường sắt không có rào chắn, người lái xe phải làm gì?', o:['Nhìn không thấy tàu thì phóng qua.','Dừng trước vạch dừng, quan sát hai phía an toàn mới qua.','Bấm còi rồi chạy qua.'], a:1, e:'Luôn dừng trước vạch dừng và quan sát kỹ hai phía.', tip:'Dừng trước vạch dừng.' },
+      { t:'liet', l:1, q:'Có được quay đầu xe trên cầu, đầu cầu, vạch người đi bộ không?', o:['Được phép nếu vắng.','Không được phép.'], a:1, e:'Cấm tuyệt đối quay đầu ở cầu, đầu cầu, vạch người đi bộ.', tip:'Chọn "Không được phép".' },
+      { t:'liet', l:1, q:'Dùng tay cầm và sử dụng điện thoại khi đang lái ô tô có bị cấm không?', o:['Được phép nếu bật loa ngoài.','Không được phép.'], a:1, e:'Cấm dùng tay cầm điện thoại khi đang điều khiển xe.', tip:'Chọn "Không được phép".' },
+      { t:'liet', l:1, q:'Cuộc đua xe chỉ được thực hiện khi nào?', o:['Diễn ra trên đường vắng.','Được người dân đồng ý.','Được cơ quan có thẩm quyền cấp phép.'], a:2, e:'Chỉ được đua xe khi cơ quan có thẩm quyền cấp phép.', tip:'Chọn đáp án cuối.' },
+      { t:'liet', l:1, q:'Người lái xe mà trong cơ thể có chất ma túy có bị nghiêm cấm không?', o:['Bị nghiêm cấm.','Không bị nghiêm cấm.'], a:0, e:'Bị nghiêm cấm tuyệt đối.', tip:'Ma túy → Bị nghiêm cấm.' },
+      { t:'liet', l:1, q:'Đi quá lối ra trên đường cao tốc, phải xử lý thế nào?', o:['Lùi lại sát lề phải.','Quay đầu ngay trên cao tốc.','Tiếp tục đi đến lối ra tiếp theo.'], a:2, e:'Cấm lùi và quay đầu trên cao tốc.', tip:'Đi tiếp đến lối ra tiếp theo.' },
+      { t:'liet', l:1, q:'Có được vượt xe trên cầu hẹp một làn xe, đường vòng khuất tầm nhìn không?', o:['Được phép nếu bấm còi.','Không được phép.'], a:1, e:'Cấm vượt tại vị trí khuất tầm nhìn, cầu hẹp 1 làn.', tip:'Không được phép.' },
+      { t:'liet', l:1, q:'Gặp xe đi ngược chiều ban đêm trong khu dân cư phải dùng đèn nào?', o:['Đèn chiếu xa (pha).','Đèn chiếu gần (cốt).'], a:1, e:'Dùng đèn chiếu gần (cốt) tránh làm chói mắt xe đối diện.', tip:'Gặp xe ngược chiều → đèn cốt.' },
+      { t:'liet', l:1, q:'Tự ý lắp đặt còi, đèn không đúng thiết kế nhà sản xuất có được phép không?', o:['Được phép.','Không được phép.'], a:1, e:'Cấm tự ý độ còi, đèn sai thiết kế.', tip:'Không được phép.' },
+      { t:'liet', l:1, q:'Giao xe cơ giới cho người không đủ điều kiện điều khiển có bị nghiêm cấm không?', o:['Bị nghiêm cấm.','Không bị cấm nếu là người nhà.'], a:0, e:'Bị nghiêm cấm tuyệt đối.', tip:'Bị nghiêm cấm.' },
+      { t:'liet', l:1, q:'Có được lùi xe ở đường một chiều, khu vực cấm dừng, đường cao tốc không?', o:['Được phép nếu bật đèn khẩn cấp.','Không được phép.'], a:1, e:'Cấm lùi xe tại đường một chiều, cấm dừng, cao tốc.', tip:'Không được phép.' },
+      { t:'liet', l:1, q:'Bấm còi, rú ga liên tục trong khu dân cư từ 22h đến 5h sáng có được phép không?', o:['Được phép nếu vắng.','Không được phép (trừ xe ưu tiên).'], a:1, e:'Cấm bấm còi trong đô thị từ 22h đến 5h sáng.', tip:'22h–5h sáng cấm còi.' },
+      { t:'liet', l:1, q:'Có được buông cả hai tay khi đang điều khiển xe không?', o:['Được phép vài giây.','Không được phép.'], a:1, e:'Hành vi cực kỳ nguy hiểm, bị nghiêm cấm.', tip:'Không được phép.' },
+
+      // 2. TỐC ĐỘ & KHU DÂN CƯ (10 câu)
+      { t:'tocdo', l:0, q:'Trong khu đông dân cư, đường đôi (có dải phân cách giữa), ô tô con chạy tối đa:', o:['50 km/h','60 km/h','70 km/h'], a:1, e:'Trong KDC: đường đôi = 60 km/h.', tip:'Đường đôi KDC → 60 km/h.' },
+      { t:'tocdo', l:0, q:'Trong khu đông dân cư, đường hai chiều (không dải phân cách), ô tô con chạy tối đa:', o:['40 km/h','50 km/h','60 km/h'], a:1, e:'Trong KDC: đường hai chiều = 50 km/h.', tip:'Đường 2 chiều KDC → 50 km/h.' },
+      { t:'tocdo', l:0, q:'Ngoài khu đông dân cư, đường đôi, ô tô con chạy tối đa bao nhiêu km/h?', o:['80 km/h','90 km/h','100 km/h'], a:1, e:'Ngoài KDC đường đôi: xe con ≤ 30 chỗ = 90 km/h.', tip:'Đường đôi 90 (10 - 9 = 1).' },
+      { t:'tocdo', l:0, q:'Ngoài khu đông dân cư, đường hai chiều, ô tô con chạy tối đa bao nhiêu km/h?', o:['70 km/h','80 km/h','90 km/h'], a:1, e:'Ngoài KDC đường hai chiều: xe con = 80 km/h.', tip:'Đường 2 chiều 80 (9 - 8 = 1).' },
+      { t:'tocdo', l:0, q:'Trong khu đông dân cư, xe gắn máy chạy tối đa bao nhiêu km/h?', o:['40 km/h','50 km/h','60 km/h'], a:0, e:'Xe gắn máy luôn có tốc độ tối đa 40 km/h.', tip:'Xe máy trong KDC → 40 km/h.' },
+      { t:'tocdo', l:0, q:'Ngoài KDC đường đôi, xe ô tô tải trên 3,5 tấn chạy tối đa:', o:['60 km/h','70 km/h','80 km/h'], a:1, e:'Tải > 3,5 tấn ngoài KDC đường đôi = 70 km/h.', tip:'Đường đôi 70 km/h.' },
+      { t:'tocdo', l:0, q:'Ngoài KDC đường hai chiều, xe ô tô tải trên 3,5 tấn chạy tối đa:', o:['60 km/h','70 km/h','80 km/h'], a:0, e:'Tải > 3,5 tấn ngoài KDC đường 2 chiều = 60 km/h.', tip:'Đường 2 chiều 60 km/h.' },
+      { t:'tocdo', l:0, q:'Trong câu hỏi có cụm từ "Đông dân cư + 28", theo mẹo chọn đáp án mấy?', o:['Chọn 1.','Chọn 2.','Chọn 3.'], a:1, e:'Mẹo Học Lái Xe Không Khó: Đông dân cư + 28 → chọn 2.', tip:'Đông dân cư + 28 → chọn 2.' },
+      { t:'tocdo', l:0, q:'Biển báo khu đông dân cư có ý nghĩa gì?', o:['Giảm tốc độ theo quy định trong khu đông dân cư.','Được tăng tốc vượt xe.'], a:0, e:'Vào biển KDC phải tuân thủ tốc độ 50/60 km/h.', tip:'Đông dân cư → chọn 1.' },
+      { t:'tocdo', l:0, q:'Khi trời mưa, đường trơn trượt, tầm nhìn hạn chế phải làm gì?', o:['Chạy tối đa theo biển báo.','Giảm tốc độ và tăng khoảng cách an toàn.'], a:1, e:'Luôn giảm tốc và giữ khoảng cách xa hơn khi trời mưa.', tip:'Trời mưa → giảm tốc độ.' },
+
+      // 3. BIỂN BÁO & SA HÌNH (15 câu)
+      { t:'bienbao', l:0, q:'Biển báo xanh đi chung: Nếu có ngã 3 thì theo mẹo chọn:', o:['Chọn 1.','Chọn 2.','Chọn 3.'], a:2, e:'Mẹo: Biển xanh đi chung có ngã 3 → chọn 3.', tip:'Ngã 3 → chọn 3.' },
+      { t:'bienbao', l:0, q:'Biển báo xanh đi chung: Nếu KHÔNG có ngã 3 thì chọn:', o:['Chọn 1.','Chọn 2.','Chọn 3.'], a:0, e:'Mẹo: Biển xanh đi chung không ngã 3 → chọn 1.', tip:'Không ngã 3 → chọn 1.' },
+      { t:'bienbao', l:0, q:'Biển báo 3 tròn đỏ có biển phụ: Có hình hai bánh thì chọn:', o:['Chọn 1.','Chọn 2.','Chọn 3.'], a:1, e:'Mẹo: Có hai bánh → chọn 2.', tip:'Hai bánh → chọn 2.' },
+      { t:'bienbao', l:0, q:'Biển báo 3 tròn đỏ có biển phụ: Không hai bánh thì chọn:', o:['Chọn 1.','Chọn 2.','Chọn 3.'], a:0, e:'Mẹo: Không hai bánh → chọn 1.', tip:'Không hai bánh → chọn 1.' },
+      { t:'bienbao', l:0, q:'Biển báo đỏ vẽ xe tải: Mẹo nhận biết đáp án đúng là:', o:['Xe tải nhìn hướng nào → chọn đáp án đó.','Chỉ cấm xe con.'], a:0, e:'Xe tải nhìn hướng nào thì chọn đáp án đó.', tip:'Nhìn hướng nào chọn hướng đó.' },
+      { t:'bienbao', l:0, q:'Sa hình đèn giao thông: Có dấu đỏ thì mẹo xử lý là:', o:['Chọn xe con.','Loại xe con.'], a:1, e:'Có dấu đỏ → loại xe con.', tip:'Có dấu đỏ → loại xe con.' },
+      { t:'bienbao', l:0, q:'Sa hình đèn giao thông: Không có dấu đỏ thì chọn:', o:['Chọn xe con.','Loại xe con.'], a:0, e:'Không dấu đỏ → chọn xe con.', tip:'Không dấu đỏ → chọn xe con.' },
+      { t:'bienbao', l:0, q:'Sa hình hỏi "Xe nào nhường đường?" xét thứ tự theo mẹo:', o:['Khách → Bạn → Con.','Con → Bạn → Khách.'], a:0, e:'Thứ tự nhường đường: Khách → Bạn → Con.', tip:'Khách → Bạn → Con.' },
+      { t:'bienbao', l:0, q:'Sa hình hỏi "Đi trước" theo mẹo chọn đáp án nào?', o:['Chọn 1.','Chọn 2.','Chọn 3.'], a:1, e:'Thấy "Đi trước" → chọn 2.', tip:'"Đi trước" → chọn 2.' },
+      { t:'bienbao', l:0, q:'Sa hình có xe đạp, không biển báo thì chọn đáp án theo mẹo:', o:['Đếm số xe trên hình, chọn đúng số đó.','Luôn chọn 4.'], a:0, e:'Đếm số xe, chọn đúng số.', tip:'Đếm số xe.' },
+      { t:'bienbao', l:0, q:'Biển "Cấm rẽ trái" có cấm quay đầu xe không?', o:['Có cấm.','Không cấm quay đầu.'], a:1, e:'Biển cấm rẽ trái KHÔNG cấm quay đầu xe.', tip:'Cấm rẽ trái vẫn được quay đầu.' },
+      { t:'bienbao', l:0, q:'Biển "Cấm ô tô" có cấm xe mô tô (xe máy) đi vào không?', o:['Có cấm.','Không cấm.'], a:1, e:'Cấm ô tô không cấm xe máy 2 bánh.', tip:'Cấm ô tô không cấm xe máy.' },
+      { t:'bienbao', l:0, q:'Tại nơi có vòng xuyến, nhường đường cho xe đi đến từ phía nào?', o:['Bên trái.','Bên phải.'], a:0, e:'Có vòng xuyến nhường trái; không vòng xuyến nhường phải.', tip:'Có vòng xuyến nhường TRÁI.' },
+      { t:'bienbao', l:0, q:'Tại nơi KHÔNG có vòng xuyến, nhường đường cho xe đến từ phía nào?', o:['Bên trái.','Bên phải.'], a:1, e:'Không vòng xuyến nhường bên phải.', tip:'Không vòng xuyến nhường PHẢI.' },
+      { t:'bienbao', l:0, q:'Thứ tự xe ưu tiên đi làm nhiệm vụ từ cao xuống thấp:', o:['Công an → Chữa cháy → Quân sự → Cứu thương.','Chữa cháy → Quân sự, Công an → Cứu thương.'], a:1, e:'Hỏa – Quân – Công – Thương.', tip:'Hỏa – Quân – Công – Thương.' },
+
+      // 4. MẸO RÁP CỤM TỪ (10 câu)
+      { t:'rap', l:0, q:'"Phần của đường bộ được sử dụng cho các phương tiện qua lại" gọi là:', o:['Phần đường xe chạy.','Làn đường.'], a:0, e:'Phần đường bộ = phần đường xe chạy.', tip:'Phần đường bộ = phần đường xe chạy.' },
+      { t:'rap', l:0, q:'"Một phần phần đường xe chạy chia theo chiều dọc đủ bề rộng xe chạy an toàn":', o:['Làn đường.','Dải phân cách.'], a:0, e:'Làn đường = đủ chiều rộng xe chạy an toàn.', tip:'Làn đường = đủ chiều rộng.' },
+      { t:'rap', l:0, q:'"Khổ giới hạn của đường bộ" là giới hạn về:', o:['Chiều cao, chiều rộng.','Tải trọng xe.'], a:0, e:'Khổ giới hạn = giới hạn chiều cao, rộng.', tip:'Khổ giới hạn = cao, rộng.' },
+      { t:'rap', l:0, q:'Bộ phận phân chia mặt đường thành hai chiều riêng biệt hoặc phân chia làn:', o:['Dải phân cách.','Lề đường.'], a:0, e:'Dải phân cách = phân chia làn đường.', tip:'Dải phân cách = phân chia làn.' },
+      { t:'rap', l:0, q:'Dấu hiệu hướng dẫn giao thông, phân chia làn đường gọi là:', o:['Vạch kẻ đường.','Cọc tiêu.'], a:0, e:'Vạch kẻ đường = phân chia làn đường.', tip:'Vạch kẻ đường = phân chia làn.' },
+      { t:'rap', l:0, q:'Phương tiện giao thông cơ giới, thô sơ nhận biết qua cụm từ:', o:['Có chữ "xe tương tự".','Chỉ xe ô tô con.'], a:0, e:'Xe cơ giới, thô sơ = xe tương tự.', tip:'Chọn có chữ "xe tương tự".' },
+      { t:'rap', l:0, q:'"Người tham gia giao thông đường bộ" chọn đáp án:', o:['Đáp án 3 cả (Cả ý 1 và ý 2).','Chỉ người lái ô tô.'], a:0, e:'Giao thông đường bộ = đáp án 3 cả.', tip:'Chọn đáp án 3 cả.' },
+      { t:'rap', l:0, q:'Chức năng của đường bộ gồm đường nào?', o:['Đường bên + đường nội bộ.','Chỉ cao tốc.'], a:0, e:'Chức năng đường bộ = đường bên + đường nội bộ.', tip:'Đường bên + nội bộ.' },
+      { t:'rap', l:0, q:'Hệ thống báo hiệu đường bộ Việt Nam chia thành mấy nhóm biển báo?', o:['3 nhóm.','4 nhóm.','5 nhóm.'], a:2, e:'Cấm, Nguy hiểm, Hiệu lệnh, Chỉ dẫn, Phụ = 5 nhóm.', tip:'Nhóm biển báo = 5 nhóm.' },
+      { t:'rap', l:0, q:'"Dừng xe" là trạng thái đứng yên như thế nào?', o:['Tạm thời.','Không giới hạn thời gian.'], a:0, e:'Dừng là tạm thời; Đỗ là không giới hạn thời gian.', tip:'Dừng = tạm thời.' },
+
+      // 5. QUY TẮC CHỌN NHANH (10 câu)
+      { t:'nhanh', l:0, q:'Mẹo "4 câu 4 ý" áp dụng thế nào?', o:['Chọn ngay (trừ vài câu ngoại lệ).','Luôn chọn ý 1.'], a:0, e:'4 câu 4 ý → chọn ngay.', tip:'4 câu 4 ý → chọn ngay.' },
+      { t:'nhanh', l:0, q:'Câu có chữ "cả" thì theo mẹo chọn:', o:['Chọn đáp án cuối.','Chọn đáp án đầu.'], a:0, e:'Câu có chữ "cả" → chọn đáp án cuối.', tip:'Chữ "cả" → đáp án cuối.' },
+      { t:'nhanh', l:0, q:'Câu lý thuyết dài không có chữ "cả", mẹo thường đúng là:', o:['Chọn câu dài nhất.','Chọn câu ngắn nhất.'], a:0, e:'Câu dài nhất thường đầy đủ và đúng nhất.', tip:'Câu dài nhất.' },
+      { t:'nhanh', l:0, q:'Thấy đáp án nhiều hàng chữ (tầm 5 hàng) thì:', o:['Chọn ngay.','Loại bỏ.'], a:0, e:'Đáp án 5 hàng chữ thường đúng.', tip:'5 hàng chữ → chọn.' },
+      { t:'nhanh', l:0, q:'Câu "Quan to, quan bự" theo mẹo chọn:', o:['Đáp án có chữ "quan" nhiều (trừ câu 253).','Chọn đáp án ngắn.'], a:0, e:'Cơ quan có thẩm quyền (trừ câu 253).', tip:'Chữ "quan" nhiều.' },
+      { t:'nhanh', l:0, q:'Câu hỏi về Văn hóa giao thông, tai nạn: nếu có "cả" thì chọn gì?', o:['Chọn "cả".','Chọn ngắn.'], a:0, e:'Có "cả" chọn cả, không "cả" chọn dài.', tip:'Có "cả" chọn cả.' },
+      { t:'nhanh', l:0, q:'Câu hỏi về "Số tự động" theo mẹo chọn đáp án:', o:['Chọn 1.','Chọn 3.'], a:0, e:'Số tự động → chọn 1.', tip:'Số tự động → chọn 1.' },
+      { t:'nhanh', l:0, q:'Câu hỏi "Cấm tải hoặc xích lô" theo mẹo chọn:', o:['Chọn câu cuối.','Chọn câu đầu.'], a:0, e:'Cấm tải/xích lô → câu cuối.', tip:'Cấm tải/xích lô → cuối.' },
+      { t:'nhanh', l:0, q:'Hành vi điểm liệt theo mẹo thường nằm ở:', o:['Đáp án cuối (trừ câu 18).','Đáp án giữa.'], a:0, e:'Đọc kỹ để tránh bẫy câu 18.', tip:'Đáp án cuối (trừ câu 18).' },
+      { t:'nhanh', l:0, q:'Câu hỏi về "Tuổi lái xe" theo mẹo chọn:', o:['Tuổi lớn nhất trong 3 đáp án đầu.','Tuổi nhỏ nhất.'], a:0, e:'Chọn tuổi lớn nhất trong 3 đáp án đầu.', tip:'Tuổi lớn nhất trong 3 ý đầu.' },
+
+      // 6. MẸO TÍNH TOÁN (10 câu)
+      { t:'tinhtoan', l:0, q:'Công thức tính cự ly an toàn tối thiểu khi tốc độ cao nhất là 80 km/h:', o:['35 m','55 m','70 m'], a:1, e:'80 - 30 = 50 → chọn gần nhất 55 m.', tip:'Tốc độ cao - 30.' },
+      { t:'tinhtoan', l:0, q:'Chạy tốc độ trên 80 đến 100 km/h, khoảng cách an toàn tối thiểu là:', o:['55 m','70 m','100 m'], a:1, e:'100 - 30 = 70 m.', tip:'100 - 30 = 70 m.' },
+      { t:'tinhtoan', l:0, q:'Chạy tốc độ trên 100 đến 120 km/h, khoảng cách an toàn tối thiểu:', o:['70 m','90 m','100 m'], a:2, e:'100–120 km/h → giữ tối thiểu 100 m.', tip:'120 - 30 = 90 → 100 m.' },
+      { t:'tinhtoan', l:0, q:'Đủ 16 tuổi được lái loại xe nào?', o:['Xe gắn máy (<50cm³).','Ô tô con B2.'], a:0, e:'16 tuổi → xe máy.', tip:'16 tuổi → xe máy.' },
+      { t:'tinhtoan', l:0, q:'Đủ bao nhiêu tuổi được cấp GPLX hạng B (B1, B2)?', o:['16 tuổi.','18 tuổi.','21 tuổi.'], a:1, e:'Hạng B = 18 tuổi.', tip:'B = 18 tuổi.' },
+      { t:'tinhtoan', l:0, q:'Đủ bao nhiêu tuổi được cấp GPLX hạng C?', o:['18 tuổi.','21 tuổi.','24 tuổi.'], a:1, e:'Hạng C = 21 tuổi.', tip:'C = 21 tuổi.' },
+      { t:'tinhtoan', l:0, q:'Đủ bao nhiêu tuổi được cấp GPLX hạng D?', o:['21 tuổi.','24 tuổi.','27 tuổi.'], a:1, e:'Hạng D = 24 tuổi.', tip:'D = 24 tuổi.' },
+      { t:'tinhtoan', l:0, q:'Theo mẹo: Gặp hạng A, C, B, D thường chọn:', o:['Đáp án cuối.','Đáp án 1.'], a:0, e:'Hạng A, C, B, D → chọn đáp án cuối.', tip:'A, C, B, D → cuối.' },
+      { t:'tinhtoan', l:0, q:'Theo mẹo: Gặp hạng BE, CE, DE chọn đáp án:', o:['Có chữ cái trước E.','Đáp án ngắn nhất.'], a:0, e:'BE, CE, DE → có chữ cái trước E.', tip:'Có chữ cái trước E.' },
+      { t:'tinhtoan', l:0, q:'Theo mẹo: Hạng C1, D1, D2 cách chọn nhanh là:', o:['Lấy số sau + 1.','Trừ đi 2.'], a:0, e:'Lấy số sau + 1.', tip:'Số sau + 1.' },
+
+      // 7. CÔNG AN GIAO THÔNG & MẸO ĐẶC BIỆT (10 câu)
+      { t:'congan', l:0, q:'CSGT đứng trên bục giơ 2 tay sang ngang theo mẹo chọn:', o:['Chọn 4.','Chọn 1.'], a:0, e:'Đứng bục giơ 2 tay → chọn 4.', tip:'Giơ 2 tay → chọn 4.' },
+      { t:'congan', l:0, q:'CSGT ở các tư thế điều khiển khác theo mẹo chọn:', o:['Chọn 3.','Chọn 1.'], a:0, e:'Các tư thế khác → chọn 3.', tip:'Tư thế khác → chọn 3.' },
+      { t:'congan', l:0, q:'Hình gặp xe công an áp dụng mẹo số:', o:['1124','1234'], a:0, e:'Hình gặp xe công an → 1124.', tip:'Xe CA → 1124.' },
+      { t:'congan', l:0, q:'Câu có từ "Móc" theo mẹo đặc biệt chọn:', o:['Chọn 1, 2.','Chọn 4.'], a:0, e:'Móc → chọn 1, 2.', tip:'Móc → 1, 2.' },
+      { t:'congan', l:0, q:'Câu có từ "Kéo" theo mẹo đặc biệt chọn:', o:['Chọn 2, 3.','Chọn 1.'], a:0, e:'Kéo → chọn 2, 3.', tip:'Kéo → 2, 3.' },
+      { t:'congan', l:0, q:'Câu có cụm "Trong hoạt động vận tải" chọn:', o:['Chọn 3.','Chọn 1.'], a:0, e:'Hoạt động vận tải → chọn 3.', tip:'Hoạt động vận tải → 3.' },
+      { t:'congan', l:0, q:'Câu chữ về "Vạch kẻ đường" chọn:', o:['Chọn 2.','Chọn 1.'], a:0, e:'Vạch kẻ đường → chọn 2.', tip:'Vạch kẻ đường → 2.' },
+      { t:'congan', l:0, q:'Câu "Vận chuyển hành khách bằng ô tô" chọn:', o:['Chọn 1.','Chọn 3.'], a:0, e:'Vận chuyển hành khách → chọn 1.', tip:'Vận chuyển hành khách → 1.' },
+      { t:'congan', l:0, q:'Câu có hình/chữ "Ngọn lửa, khói" chọn:', o:['Chọn 1.','Chọn 3.'], a:0, e:'Ngọn lửa, khói → chọn 1.', tip:'Ngọn lửa, khói → 1.' },
+      { t:'congan', l:0, q:'Câu chữ về "Đường đôi" theo mẹo đặc biệt chọn:', o:['Chọn 1.','Chọn 3.'], a:0, e:'Đường đôi → chọn 1.', tip:'Đường đôi → 1.' }
+    ];
+
+    const QUESTIONS_BANK = BASE_BANK.map((it, idx) => ({
+      id: idx + 1,
+      topic: it.t,
+      isLiet: it.l === 1,
+      q: it.q,
+      options: it.o,
+      answer: it.a,
+      explain: it.e,
+      tip: it.tip
+    }));
+
+    function getQuestionSVG(id) {
+      const wrap = (svg, caption) => `
+        <div class="my-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center gap-1.5">
+          ${svg}
+          ${caption ? `<span class="text-[10px] font-bold text-slate-500 text-center">${caption}</span>` : ''}
+        </div>`;
+      switch (id) {
+        case 26: return wrap(`<svg width="96" height="96" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#2563EB" stroke="#fff" stroke-width="4"/><path d="M50 78V24M36 36L50 20L64 36M50 52H74M64 42L78 52L64 62" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`, 'Biển xanh đi chung có ngã 3 → Chọn 3');
+        case 27: return wrap(`<svg width="96" height="96" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#2563EB" stroke="#fff" stroke-width="4"/><path d="M50 78V24M33 39L50 20L67 39" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`, 'Biển xanh đi thẳng (không ngã 3) → Chọn 1');
+        case 28: return wrap(`<svg width="190" height="96" viewBox="0 0 210 108"><circle cx="38" cy="36" r="28" fill="#fff" stroke="#DC2626" stroke-width="7"/><line x1="18" y1="16" x2="58" y2="56" stroke="#DC2626" stroke-width="6"/><circle cx="105" cy="36" r="28" fill="#fff" stroke="#DC2626" stroke-width="7"/><line x1="85" y1="16" x2="125" y2="56" stroke="#DC2626" stroke-width="6"/><circle cx="172" cy="36" r="28" fill="#fff" stroke="#DC2626" stroke-width="7"/><line x1="152" y1="16" x2="192" y2="56" stroke="#DC2626" stroke-width="6"/><rect x="65" y="72" width="80" height="28" rx="4" fill="#fff" stroke="#0F172A" stroke-width="2.5"/><text x="105" y="90" text-anchor="middle" font-size="11" font-weight="900" fill="#0F172A">2 BÁNH</text></svg>`, '3 biển tròn đỏ + Biển phụ 2 bánh → Chọn 2');
+        case 29: return wrap(`<svg width="190" height="96" viewBox="0 0 210 108"><circle cx="38" cy="36" r="28" fill="#fff" stroke="#DC2626" stroke-width="7"/><line x1="18" y1="16" x2="58" y2="56" stroke="#DC2626" stroke-width="6"/><circle cx="105" cy="36" r="28" fill="#fff" stroke="#DC2626" stroke-width="7"/><line x1="85" y1="16" x2="125" y2="56" stroke="#DC2626" stroke-width="6"/><circle cx="172" cy="36" r="28" fill="#fff" stroke="#DC2626" stroke-width="7"/><line x1="152" y1="16" x2="192" y2="56" stroke="#DC2626" stroke-width="6"/><rect x="65" y="72" width="80" height="28" rx="4" fill="#fff" stroke="#0F172A" stroke-width="2.5"/><text x="105" y="90" text-anchor="middle" font-size="10" font-weight="900" fill="#0F172A">Ô TÔ</text></svg>`, '3 biển tròn đỏ + Biển phụ không 2 bánh → Chọn 1');
+        case 30: return wrap(`<svg width="96" height="96" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#fff" stroke="#DC2626" stroke-width="9"/><rect x="23" y="36" width="34" height="24" rx="2" fill="#0F172A"/><path d="M58 43H71L77 52V60H58Z" fill="#0F172A"/><circle cx="34" cy="62" r="5" fill="#0F172A"/><circle cx="67" cy="62" r="5" fill="#0F172A"/></svg>`, 'Biển đỏ xe tải → Nhìn hướng nào chọn hướng đó');
+        case 31: return wrap(`<svg width="110" height="96" viewBox="0 0 120 110"><rect x="38" y="8" width="44" height="94" rx="12" fill="#0F172A"/><circle cx="60" cy="27" r="11" fill="#EF4444"/><circle cx="60" cy="55" r="11" fill="#F59E0B" opacity="0.3"/><circle cx="60" cy="83" r="11" fill="#10B981" opacity="0.3"/><circle cx="94" cy="24" r="14" fill="#DC2626"/><path d="M88 18L100 30M100 18L88 30" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>`, 'Đèn có dấu đỏ → Loại xe con');
+        case 32: return wrap(`<svg width="110" height="96" viewBox="0 0 120 110"><rect x="38" y="8" width="44" height="94" rx="12" fill="#0F172A"/><circle cx="60" cy="27" r="11" fill="#EF4444" opacity="0.3"/><circle cx="60" cy="55" r="11" fill="#F59E0B" opacity="0.3"/><circle cx="60" cy="83" r="11" fill="#10B981"/><circle cx="94" cy="82" r="13" fill="#10B981"/><path d="M88 82L92 86L100 77" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`, 'Đèn không dấu đỏ → Chọn xe con');
+        case 33: return wrap(`<svg width="160" height="106" viewBox="0 0 180 120"><rect width="180" height="120" rx="10" fill="#E2E8F0"/><rect x="65" width="50" height="120" fill="#64748B"/><rect y="35" width="180" height="50" fill="#64748B"/><rect x="70" y="8" width="18" height="28" rx="4" fill="#F59E0B"/><text x="79" y="25" text-anchor="middle" font-size="6.5" font-weight="900">KH</text><rect x="71" y="82" width="18" height="28" rx="4" fill="#2563EB"/><text x="80" y="99" text-anchor="middle" font-size="6" font-weight="900" fill="#fff">BẠN</text><rect x="132" y="42" width="28" height="16" rx="4" fill="#EF4444"/><text x="146" y="53" text-anchor="middle" font-size="6" font-weight="900" fill="#fff">CON</text></svg>`, 'Nhường đường: Khách → Bạn → Con');
+        case 34: return wrap(`<svg width="160" height="100" viewBox="0 0 180 115"><rect width="180" height="115" rx="10" fill="#E2E8F0"/><rect x="65" width="50" height="115" fill="#64748B"/><rect y="34" width="180" height="47" fill="#64748B"/><text x="90" y="61" text-anchor="middle" font-size="11" font-weight="900" fill="#FACC15">ĐI TRƯỚC → 2</text></svg>`, 'Thấy hỏi "Đi trước" → Chọn 2');
+        case 35: return wrap(`<svg width="160" height="100" viewBox="0 0 180 115"><rect width="180" height="115" rx="10" fill="#E2E8F0"/><rect x="65" width="50" height="115" fill="#64748B"/><rect y="34" width="180" height="47" fill="#64748B"/><text x="90" y="61" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">ĐẾM SỐ XE</text></svg>`, 'Xe đạp, không biển báo → Đếm số xe');
+        case 36: return wrap(`<svg width="96" height="96" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#fff" stroke="#DC2626" stroke-width="9"/><path d="M62 72V44H36M44 33L30 44L44 55" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/><line x1="20" y1="20" x2="80" y2="80" stroke="#DC2626" stroke-width="8"/></svg>`, 'Cấm rẽ trái KHÔNG cấm quay đầu');
+        case 37: return wrap(`<svg width="96" height="96" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#fff" stroke="#DC2626" stroke-width="9"/><rect x="26" y="46" width="48" height="20" rx="5" fill="#0F172A"/><line x1="20" y1="20" x2="80" y2="80" stroke="#DC2626" stroke-width="8"/></svg>`, 'Cấm ô tô KHÔNG cấm xe máy');
+        case 38: return wrap(`<svg width="100" height="96" viewBox="0 0 120 110"><circle cx="60" cy="55" r="44" fill="#2563EB"/><circle cx="60" cy="55" r="24" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="32,16"/><text x="60" y="59" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fff">TRÁI</text></svg>`, 'Có vòng xuyến → Nhường TRÁI');
+        case 39: return wrap(`<svg width="140" height="96" viewBox="0 0 160 110"><rect width="160" height="110" rx="10" fill="#E2E8F0"/><rect x="58" width="44" height="110" fill="#64748B"/><rect y="34" width="160" height="42" fill="#64748B"/><text x="80" y="59" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FACC15">NHƯỜNG PHẢI</text></svg>`, 'Không vòng xuyến → Nhường PHẢI');
+        case 40: return wrap(`<div class="text-xs font-black text-slate-800">🚒 Hỏa → 🚙 Quân → 🚓 Công → 🚑 Thương</div>`, 'Thứ tự ưu tiên chuẩn');
+        case 71: return wrap(`<svg width="110" height="96" viewBox="0 0 130 118"><circle cx="65" cy="24" r="10" fill="#FDE68A" stroke="#0F172A" stroke-width="2"/><rect x="53" y="35" width="24" height="36" rx="5" fill="#D97706"/><line x1="20" y1="43" x2="110" y2="43" stroke="#D97706" stroke-width="9" stroke-linecap="round"/><rect x="35" y="93" width="60" height="18" rx="4" fill="#0F172A"/><text x="65" y="106" text-anchor="middle" font-size="9" font-weight="900" fill="#FACC15">CHỌN 4</text></svg>`, 'CSGT giơ 2 tay → Chọn 4');
+        case 72: return wrap(`<svg width="110" height="96" viewBox="0 0 130 118"><circle cx="65" cy="24" r="10" fill="#FDE68A" stroke="#0F172A" stroke-width="2"/><rect x="53" y="35" width="24" height="36" rx="5" fill="#D97706"/><line x1="53" y1="43" x2="32" y2="20" stroke="#D97706" stroke-width="9" stroke-linecap="round"/><rect x="35" y="93" width="60" height="18" rx="4" fill="#0F172A"/><text x="65" y="106" text-anchor="middle" font-size="9" font-weight="900" fill="#FACC15">CHỌN 3</text></svg>`, 'CSGT tư thế khác → Chọn 3');
+        case 73: return wrap(`<div class="text-sm font-black text-rose-700">🚓 Xe công an → Mẹo số 1124</div>`, 'Áp dụng nhanh');
+        case 79: return wrap(`<div class="text-2xl">🔥</div>`, 'Ngọn lửa, khói → Chọn 1');
+        case 80: return wrap(`<div class="text-xs font-black text-slate-800">⬆️ | ⬇️ Đường đôi → Chọn 1</div>`, 'Có dải phân cách giữa');
+        default: return '';
+      }
+    }
+
+    const SEVEN_TIP_GROUPS = [
+      { group: '1. BIỂN BÁO & SA HÌNH', tag: '15 câu', items: [
+        'Biển báo xanh đi chung: Ngã 3 → chọn 3 • Không ngã 3 → chọn 1.',
+        'Biển báo 3 tròn đỏ có biển phụ: Hai bánh → chọn 2 • Không hai bánh → chọn 1.',
+        'Biển báo đỏ – xe tải: Xe tải nhìn hướng nào → chọn đáp án đó.',
+        'Đèn giao thông: Có dấu đỏ → loại xe con • Không dấu đỏ → chọn xe con.',
+        'Sa hình: Nhường đường Khách → Bạn → Con • "Đi trước" → chọn 2 • Xe đạp không biển báo → đếm số xe chọn đúng số.'
+      ]},
+      { group: '2. TỐC ĐỘ & KHU DÂN CƯ', tag: '10 câu', items: [
+        'Đông dân cư → chọn 1 • Đông dân cư + 28 → chọn 2.',
+        'Ngoài khu dân cư: Đường đôi 90 km/h (10 - 9 = 1) • Đường 2 chiều 80 km/h (9 - 8 = 1).',
+        'Trong khu đông dân cư → xe máy 40 km/h.'
+      ]},
+      { group: '3. MẸO RÁP CỤM TỪ', tag: '10 câu', items: [
+        'Phần đường bộ = phần đường xe chạy • Làn đường = đủ chiều rộng xe chạy an toàn.',
+        'Khổ giới hạn = giới hạn chiều cao, rộng • Dải phân cách / Vạch kẻ đường = phân chia làn đường.',
+        'Xe cơ giới, thô sơ = có chữ "xe tương tự" • Giao thông đường bộ = đáp án 3 cả.',
+        'Chức năng đường bộ = đường bên + đường nội bộ • Nhóm biển báo = 5 nhóm.'
+      ]},
+      { group: '4. QUY TẮC CHỌN NHANH', tag: '10 câu', items: [
+        '4 câu 4 ý → chọn ngay (trừ vài câu ngoại lệ).',
+        'Câu có chữ "cả" → chọn đáp án cuối • Câu dài nhất / 5 hàng chữ → thường đúng.',
+        'Quan to, quan bự → chọn đáp án có chữ "quan" nhiều (trừ câu 253).',
+        'Văn hóa GT, tai nạn: có "cả" → chọn cả • không "cả" → chọn dài.',
+        'Số tự động → chọn 1 • Cấm tải hoặc xích lô → chọn câu cuối.',
+        'Hành vi điểm liệt → đáp án cuối (trừ câu 18) • Tuổi lái xe → lớn nhất trong 3 đáp án đầu.'
+      ]},
+      { group: '5. MẸO TÍNH TOÁN', tag: '10 câu', items: [
+        'Cự ly: tốc độ cao - 30 → chọn đáp án gần nhất.',
+        '16 tuổi → xe máy • Hạng A, C, B, D → chọn đáp án cuối.',
+        'Hạng BE, CE, DE → có chữ cái trước E • Hạng C1, D1, D2 → lấy số sau + 1.'
+      ]},
+      { group: '6. MẸO CÔNG AN GIAO THÔNG', tag: '3 câu', items: [
+        'Đứng bục giơ 2 tay → chọn 4.',
+        'Các tư thế khác → chọn 3.',
+        'Hình gặp xe công an → 1124.'
+      ]},
+      { group: '7. MỘT SỐ MẸO ĐẶC BIỆT', tag: '7 câu', items: [
+        'Móc → chọn 1, 2 • Kéo → chọn 2, 3 • Hoạt động vận tải → chọn 3.',
+        'Vạch kẻ đường → chọn 2 • Vận chuyển hành khách → chọn 1.',
+        'Đủ 16 tuổi → chọn 2 • Ngọn lửa, khói → chọn 1 • Đường đôi → chọn 1.'
+      ]}
+    ];
+
+    const SA_HINH_B2 = [
+      { num:'Bài 1', name:'Xuất phát', steps:['Chỉnh ghế, gương, thắt dây, đạp hết côn vào số 1, hạ phanh tay, bật xi-nhan trái.','Có lệnh bắt đầu → nhả 1/3 côn + nhả phanh cho xe đi.','Nghe Ting tong → tắt xi-nhan.']},
+      { num:'Bài 2', name:'Dừng xe nhường đường người đi bộ', steps:['Căn giữa tay nắm cửa bên phụ trùng mốc bên phải (cột biển báo), dừng lại.','Nghe tín hiệu Tu đi tiếp.']},
+      { num:'Bài 3', name:'Dừng xe và khởi hành ngang dốc', steps:['Nhả hết côn cho xe bò lên dốc (hơi đệm ga nhẹ nếu yếu).','Căn giữa tay nắm cửa bên phụ trùng mốc, dừng lại.','Nhả côn từ từ thấy rung nhẹ → nhả phanh, mớm nhẹ ga qua dốc. Xuống dốc ≤ 20km/h.']},
+      { num:'Bài 4', name:'Qua vệt bánh xe và đường hẹp vuông góc', steps:['Sát song song lề phải → giữa cửa phụ trùng cột đèn → hết lái trái → thẳng xe trả lái.','Tiến song song cột biển báo kiểm tra 3 điều kiện (tâm vô lăng thẳng khớp đỏ trắng, đầu xe thẳng, gương phải bánh sau cách vạch 20-25cm).','Rộng chỉnh 11h, hẹp chỉnh 13h → qua đường đinh nhanh tránh trừ 10 điểm.','Đường hẹp vuông góc: gương ngang điểm vuông đánh 1 vòng, giữa đường hết lái.']},
+      { num:'Bài 5', name:'Qua ngã tư có tín hiệu đèn', steps:['3 xanh thì bỏ, 3 đỏ thì đi. Đèn đỏ dừng trước vạch vàng. Đi thẳng.']},
+      { num:'Bài 6', name:'Đường vòng quanh co', steps:['Thẳng người với cột biển báo → gương trái ngang điểm cong đánh 1 vòng, giữa đường hết lái trái → thẳng xe trả lái → gương phải tương tự.']},
+      { num:'Bài 7', name:'Ghép xe dọc vào nơi đỗ', steps:['Chuồng 1-4. Giữa tay nắm cửa phải thẳng khớp trắng đỏ đầu tiên → hết lái phải.','Căn tâm vô lăng thẳng điểm trắng đỏ ngắn góc trái (sườn trái cách miệng chuồng 20-30cm).','Vai giữa cửa chuồng → hết lái phải → gương trái thấy thành xe trùng điểm trắng đỏ → hết lái trái cài R.','Đảo mắt 2 gương, song song trả thẳng lùi nghe Tu → số 1 đi ra (cột B ngang tường phải hết lái phải).']},
+      { num:'Bài 8', name:'Dừng xe nơi giao đường sắt', steps:['Giữa tay nắm cửa phải ngang cột biển báo dừng lại. Nghe Tu đi tiếp.']},
+      { num:'Bài 9', name:'Thay đổi số trên đường bằng', steps:['Tới cột điện phải thứ nhất ga lên 25-30km/h → buông ga đạp hết côn vào số 2 trước biển 20 xanh → dừng trước biển 20 đỏ về số 1.']},
+      { num:'Bài 10', name:'Ghép xe ngang vào nơi đỗ', steps:['Chọn chuồng 1-2 hoặc 3. Sát miệng chuồng 20-30cm. Giữa tay nắm cửa ngang cột biển báo dừng.','Hết lái phải cài R → gương trái thấy góc vuông trả thẳng → bánh trái chạm nét đứt trắng dừng.','Hết lái trái nhìn gương phải (hẹp sửa tiến 30cm). Song song trả thẳng lùi nghe Tu → số 1 hết lái trái ra.']},
+      { num:'Bài 11', name:'Bài thi kết thúc', steps:['Bật xi-nhan phải giữ tay đến khi có tín hiệu kết thúc. Để ý chữ D nhấp nháy!']}
+    ];
+
+    const SA_HINH_B1 = [
+      { num:'Bài 1', name:'Xuất phát (AT)', steps:['Chỉnh ghế, gương, thắt dây, đạp phanh vào số D, hạ phanh tay, bật xi-nhan trái.','Có lệnh bắt đầu → nhả phanh cho xe đi → nghe Ting tong tắt xi-nhan.']},
+      { num:'Bài 2', name:'Dừng xe nhường người đi bộ', steps:['Căn giữa tay nắm cửa bên phụ trùng cột biển báo, dừng lại. Nghe Tu đi tiếp.']},
+      { num:'Bài 3', name:'Dừng và khởi hành ngang dốc', steps:['Nhấn nhẹ ga lên dốc, căn giữa cửa phụ trùng mốc dừng. Nghe Ting tong nhấn nhẹ ga đi tiếp. Xuống dốc ≤ 20km/h.']},
+      { num:'Bài 4', name:'Qua vệt bánh xe và đường hẹp vuông góc', steps:['Thực hiện đúng các mốc căn làn 1/làn 2, đường đinh và vuông góc như B2.']},
+      { num:'Bài 5', name:'Qua ngã tư có đèn tín hiệu', steps:['3 xanh thì bỏ, 3 đỏ thì đi. Đèn đỏ dừng trước vạch vàng.']},
+      { num:'Bài 6', name:'Đường vòng quanh co', steps:['Tiến bám lưng, lùi bám bụng; căn gương đúng điểm cong đánh 1 vòng / hết lái.']},
+      { num:'Bài 7', name:'Ghép xe dọc vào nơi đỗ (B1)', steps:['Căn chuẩn như B2, nghe tiếng Tu nhận bài → vào số D (cột B ngang tường phải hết lái phải ra).']},
+      { num:'Bài 8', name:'Dừng xe nơi giao đường sắt', steps:['Giữa cửa phụ trùng mốc dừng → nghe Ting tong đi tiếp.']},
+      { num:'Bài 9', name:'Thay đổi số trên đường bằng', steps:['Trước biển tăng tốc ga lên 25-30km/h, giảm ga trước biển 20km/h.']},
+      { num:'Bài 10', name:'Ghép xe ngang vào nơi đỗ (B1)', steps:['Thực hiện giống B2, nghe tiếng Tu → cài số D hết lái trái đi ra.']},
+      { num:'Bài 11', name:'Bài thi kết thúc', steps:['Bật xi-nhan phải giữ tay qua vạch kết thúc. Để ý chữ D nhấp nháy!']}
+    ];
+
+    const SA_HINH_C1 = [
+      { num:'Lưu ý 1', name:'Xe tải nhẹ & Số sàn', steps:['Chân côn xe tải nhẹ có độ rơ lớn hơn xe con, cần rà côn êm để tránh chết máy hoặc giật cục khi xuất phát và đề-pa ngang dốc.','Xuất phát bật xi-nhan trái, hạ hết phanh tay và nhớ tắt xi-nhan ngay sau tiếng Ting tong.']},
+      { num:'Lưu ý 2', name:'Quan sát gương rộng khi ghép dọc / lùi chuồng', steps:['Thân xe C1 dài và rộng hơn xe con nên luôn mở rộng tầm quan sát cả gương chiếu hậu trên và gương cầu lồi phía dưới.','Khi lùi vào chuồng dọc, đảo mắt liên tục hai gương để giữ sườn xe song song và cách đều hai vạch cảm biến.']},
+      { num:'Lưu ý 3', name:'Đường hẹp vuông góc & Vệt bánh xe', steps:['Đi thật chậm, căn chuẩn vệt bánh xe bên phải bằng gương phụ và mốc cột trên sân.','Khi vào đường hẹp vuông góc, chủ động mở rộng cua và đánh lái dứt khoát đúng điểm để bánh sau không đè vạch trong.']},
+      { num:'Lưu ý 4', name:'Kiểm soát tốc độ đường bằng & Đường sắt', steps:['Tới bài thay đổi số trên đường bằng: tăng ga dứt khoát, chuyển số gọn đúng biển báo và giảm tốc về đúng giới hạn trước biển 20 km/h.','Dừng đúng mốc trước vạch đường sắt, giữ tâm lý bình tĩnh và chú ý đèn báo chữ D nhấp nháy đề phòng tình huống còi hú bất ngờ.']}
+    ];
+
+    const DUONG_TRUONG_B2 = [
+      { step:'Bước 1: Lên xe', say:'“Em chào sát hạch viên ạ! Em tên Bùi Văn Long, SBD 12345. Xin phép 1 phút để chỉnh ghế, gương, thắt dây ạ.”', action:['Chỉnh ghế, gương, thắt dây an toàn.'] },
+      { step:'Bước 2: Kiểm tra', say:'“Em đã xong ạ. Xin phép làm bài đường trường ạ.”', action:['Nhắc mọi người thắt dây, kiểm tra cửa, đèn taplo, chân giữ phanh.'] },
+      { step:'Bước 3: Khởi hành', say:'Bình tĩnh theo hiệu lệnh.', action:['Bật xi-nhan trái → nhả côn từ từ → trong 15m lên đủ 3 số (1-2-3) → nghe Tút tắt xi-nhan.'] },
+      { step:'Bước 4: Chạy theo lệnh', say:'“Phía trước cấm quay đầu, em xin chờ đến đoạn được quay ạ.”', action:['Tăng/giảm số êm ái, rẽ trái/phải bật xi-nhan đúng luật, quay đầu an toàn.'] },
+      { step:'Bước 5: Về đích', say:'“Em đã hoàn thành bài thi ạ. Em cảm ơn sát hạch viên!”', action:['Xi-nhan phải → tấp lề ~25cm → dừng xe → về N → kéo phanh tay.'] }
+    ];
+
+    const WAIT_ROOM_TABS = [
+      { title:'Tốt Nghiệp', body:'• Kiểm tra CCCD, giữ bình tĩnh.<br>• Đọc kỹ câu hỏi điểm liệt trước khi nộp bài.' },
+      { title:'Sa Hình B2 / C1', body:'• Cấm chuyển làn 1 sang làn 2.<br>• Đạp hết côn trôi theo quán tính, nhớ 3 vị trí còi hú.<br>• Với C1 chú ý gương rộng và chiều dài xe tải nhẹ.' },
+      { title:'Sa Hình B1', body:'• 18 phút. Số tự động D đi / R lùi.<br>• Cấm chuyển làn 1 sang làn 2, nhớ 3 vị trí còi hú.' },
+      { title:'Đường Trường', body:'• Trong 15m lên đủ 3 số (1-2-3).<br>• Về đích tấp lề ~25cm, về N, kéo phanh tay.' }
+    ];
+
+    // ==================== CHIA SẺ & COPY ====================
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopyText(text));
+      }
+      return Promise.resolve(fallbackCopyText(text));
+    }
+
+    function fallbackCopyText(text) {
+      try {
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.setAttribute('readonly', '');
+        el.style.position = 'fixed';
+        el.style.left = '-9999px';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.focus();
+        el.select();
+        el.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(el);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function shareApp(platform) {
+      try {
+        const liveUrl = 'https://hoclaixekokho.github.io/hoc-lai-xe-ko-kho-on-thi/';
+        const url = (window.location.href && /^https?:\/\//.test(window.location.href)) ? window.location.href : liveUrl;
+        const shareText = 'Ôn thi lý thuyết 80 câu hay sai, 7 nhóm mẹo, mô phỏng 120 TH, sa hình B1/B2/C1 cùng Thầy Hà Long Biên: ' + url;
+
+        if (platform === 'copy') {
+          copyText(url).then(() => showToast('Đã sao chép link! Gửi cho bạn cùng thi nhé.', '✅'));
+          return;
+        }
+        if (platform === 'facebook') {
+          copyText(url).then(() => showToast('Đang mở Facebook! Link cũng đã được sao chép.', '📘'));
+          try {
+            window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank', 'noopener,noreferrer');
+          } catch (e) {}
+          return;
+        }
+        if (platform === 'zalo') {
+          copyText(shareText).then(() => showToast('Đã sao chép link app! Mở Zalo và dán để gửi bạn nhé.', '💬'));
+          if (navigator.share) {
+            navigator.share({ title: 'Học Lái Xe Ko Khó — Thầy Hà Long Biên', text: shareText, url: url }).catch(() => {});
+          }
+          return;
+        }
+        if (platform === 'messenger') {
+          copyText(shareText).then(() => showToast('Đã sao chép link app! Mở Messenger và dán để gửi bạn nhé.', '⚡'));
+          if (navigator.share) {
+            navigator.share({ title: 'Học Lái Xe Ko Khó — Thầy Hà Long Biên', text: shareText, url: url }).catch(() => {});
+          }
+        }
+      } catch (e) {
+        showToast('Đã sẵn sàng sao chép link!', '✅');
+      }
+    }
+
+    // ==================== ĐIỀU HƯỚNG TAB (BỌC TRY/CATCH) ====================
+    function switchTab(tabName, subMode) {
+      try {
+        ['home', 'theory', 'sim', 'yard'].forEach(t => {
+          const sec = document.getElementById('tab-' + t);
+          if (sec) sec.classList.add('hidden');
+          const btn = document.getElementById('nav-' + t);
+          if (btn) {
+            btn.classList.remove('text-blue-600', 'font-extrabold');
+            btn.classList.add('text-slate-500', 'font-bold');
+          }
+        });
+        const targetSec = document.getElementById('tab-' + tabName);
+        if (targetSec) targetSec.classList.remove('hidden');
+        const active = document.getElementById('nav-' + tabName);
+        if (active) {
+          active.classList.remove('text-slate-500', 'font-bold');
+          active.classList.add('text-blue-600', 'font-extrabold');
+        }
+        if (tabName === 'theory') {
+          if (subMode) setTheorySubTab(subMode);
+          renderTopicFilters();
+          renderQuestionCard();
+          renderTips();
+        }
+        if (tabName === 'sim') {
+          renderSimChapterFilters();
+          renderSimScenario();
+        }
+        if (tabName === 'yard') {
+          renderYardLists();
+          renderWaitRoom(0);
+          if (subMode) setYardMode(subMode);
+        }
+        window.scrollTo(0, 0);
+      } catch (e) {
+        console.error('switchTab error:', e);
+      }
+    }
+
+    function setTheorySubTab(sub) {
+      try {
+        ['bank', 'tips', 'exam'].forEach(s => {
+          const sec = document.getElementById('theory-' + s);
+          if (sec) sec.classList.add('hidden');
+          const b = document.getElementById('subbtn-' + s);
+          if (b) {
+            b.classList.remove('bg-slate-900', 'text-white');
+            b.classList.add('text-slate-600');
+          }
+        });
+        const activeSec = document.getElementById('theory-' + sub);
+        if (activeSec) activeSec.classList.remove('hidden');
+        const active = document.getElementById('subbtn-' + sub);
+        if (active) {
+          active.classList.remove('text-slate-600');
+          active.classList.add('bg-slate-900', 'text-white');
+        }
+      } catch (e) {
+        console.error('setTheorySubTab error:', e);
+      }
+    }
+
+    // ==================== 80 CÂU HAY SAI ====================
+    function renderTopicFilters() {
+      try {
+        const bar = document.getElementById('topicFilterBar');
+        if (!bar) return;
+        const counts = { all: QUESTIONS_BANK.length };
+        QUESTIONS_BANK.forEach(q => { counts[q.topic] = (counts[q.topic] || 0) + 1; });
+        const labels = {
+          all: `Tất cả (${counts.all})`,
+          liet: `🔥 Điểm liệt (${counts.liet || 0})`,
+          tocdo: `Tốc độ & KDC (${counts.tocdo || 0})`,
+          bienbao: `Biển báo & Sa hình (${counts.bienbao || 0})`,
+          rap: `Ráp cụm từ (${counts.rap || 0})`,
+          nhanh: `Chọn nhanh (${counts.nhanh || 0})`,
+          tinhtoan: `Tính toán (${counts.tinhtoan || 0})`,
+          congan: `CA & Đặc biệt (${counts.congan || 0})`
+        };
+        bar.innerHTML = QUESTION_TOPICS.map(t => {
+          const active = !showWrongOnly && currentTopic === t.id;
+          return `<button type="button" onclick="selectTopic('${t.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border transition ${active ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-200'}">${labels[t.id]}</button>`;
+        }).join('');
+      } catch (e) { console.error(e); }
+    }
+
+    function selectTopic(id) {
+      showWrongOnly = false;
+      currentTopic = id;
+      currentQuestionIndex = 0;
+      selectedOptionIndex = null;
+      renderTopicFilters();
+      renderQuestionCard();
+    }
+
+    function toggleWrongBook() {
+      if (!wrongQuestionIds.length) {
+        showToast('Sổ câu sai đang trống!', '👏');
+        return;
+      }
+      showWrongOnly = !showWrongOnly;
+      currentQuestionIndex = 0;
+      selectedOptionIndex = null;
+      renderTopicFilters();
+      renderQuestionCard();
+    }
+
+    function getFilteredQuestions() {
+      if (showWrongOnly) return QUESTIONS_BANK.filter(q => wrongQuestionIds.includes(q.id));
+      if (currentTopic === 'all') return QUESTIONS_BANK;
+      return QUESTIONS_BANK.filter(q => q.topic === currentTopic);
+    }
+
+    function renderQuestionCard() {
+      try {
+        const badge = document.getElementById('wrongCountBadge');
+        if (badge) badge.textContent = wrongQuestionIds.length;
+        const list = getFilteredQuestions();
+        const card = document.getElementById('questionCard');
+        const counter = document.getElementById('questionCounterText');
+        if (!card) return;
+        if (!list.length) {
+          if (counter) counter.textContent = '0 câu';
+          card.innerHTML = '<div class="text-center py-6 text-xs text-slate-500">Không có câu hỏi.</div>';
+          return;
+        }
+        if (currentQuestionIndex >= list.length) currentQuestionIndex = 0;
+        const item = list[currentQuestionIndex];
+        if (counter) counter.textContent = `${showWrongOnly ? '📌 Sổ câu sai' : 'Câu'} ${currentQuestionIndex + 1}/${list.length}`;
+        const optionsHtml = item.options.map((opt, idx) => {
+          let cls = 'bg-slate-50 border-slate-200 text-slate-800';
+          if (selectedOptionIndex !== null) {
+            if (idx === item.answer) cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+            else if (idx === selectedOptionIndex) cls = 'bg-rose-50 border-rose-500 text-rose-950 font-bold';
+            else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+          }
+          return `<button type="button" onclick="chooseQuestionOption(${idx})" class="w-full p-3 rounded-2xl border text-left text-xs leading-relaxed flex items-start gap-2.5 ${cls}"><span class="w-6 h-6 rounded-lg bg-white border border-slate-300 flex items-center justify-center font-black text-xs shrink-0">${String.fromCharCode(65 + idx)}</span><span>${opt}</span></button>`;
+        }).join('');
+        const explainHtml = selectedOptionIndex !== null
+          ? `<div class="p-3 rounded-2xl bg-blue-50 border border-blue-200 text-xs text-blue-950 leading-relaxed space-y-1"><div><b>💡 Giải thích:</b> ${item.explain}</div><div class="text-amber-800 font-semibold"><b>⚡ Mẹo nhớ:</b> ${item.tip}</div></div>`
+          : '';
+        card.innerHTML = `<div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${item.isLiet ? 'bg-rose-100 text-rose-700' : 'bg-blue-100 text-blue-700'}">${item.isLiet ? '🔥 ĐIỂM LIỆT' : 'CÂU HAY SAI'}</span><span class="text-[11px] text-slate-400">Mã #${item.id}</span></div><h3 class="font-extrabold text-sm text-slate-900 leading-snug">${item.q}</h3>${getQuestionSVG(item.id)}<div class="space-y-2">${optionsHtml}</div>${explainHtml}`;
+      } catch (e) { console.error(e); }
+    }
+
+    function chooseQuestionOption(idx) {
+      if (selectedOptionIndex !== null) return;
+      selectedOptionIndex = idx;
+      const item = getFilteredQuestions()[currentQuestionIndex];
+      if (!item) return;
+      if (idx !== item.answer) {
+        if (!wrongQuestionIds.includes(item.id)) wrongQuestionIds.push(item.id);
+        try { localStorage.setItem('hlx_wrong_ids', JSON.stringify(wrongQuestionIds)); } catch (e) {}
+        showToast('Đã lưu vào Sổ câu sai!', '📌');
+      } else {
+        if (wrongQuestionIds.includes(item.id)) {
+          wrongQuestionIds = wrongQuestionIds.filter(id => id !== item.id);
+          try { localStorage.setItem('hlx_wrong_ids', JSON.stringify(wrongQuestionIds)); } catch (e) {}
+        }
+        showToast('Chính xác!', '✅');
+      }
+      renderQuestionCard();
+    }
+
+    function nextQuestion() {
+      const l = getFilteredQuestions();
+      if (!l.length) return;
+      currentQuestionIndex = (currentQuestionIndex + 1) % l.length;
+      selectedOptionIndex = null;
+      renderQuestionCard();
+    }
+
+    function prevQuestion() {
+      const l = getFilteredQuestions();
+      if (!l.length) return;
+      currentQuestionIndex = (currentQuestionIndex - 1 + l.length) % l.length;
+      selectedOptionIndex = null;
+      renderQuestionCard();
+    }
+
+    // ==================== 7 NHÓM MẸO ====================
+    function changeTipFontSize(d) {
+      tipFontSize = Math.min(18, Math.max(11, tipFontSize + d));
+      renderTips();
+    }
+
+    function renderTips() {
+      try {
+        const container = document.getElementById('tipsContainer');
+        if (!container) return;
+        const input = document.getElementById('tipSearchInput');
+        const kw = (input ? input.value : '').toLowerCase().trim();
+        const filtered = SEVEN_TIP_GROUPS.map(g => ({
+          ...g,
+          items: g.items.filter(it => !kw || g.group.toLowerCase().includes(kw) || it.toLowerCase().includes(kw))
+        })).filter(g => g.items.length > 0);
+        container.innerHTML = filtered.map(g => `
+          <div class="rounded-3xl bg-white p-4 border border-slate-200 shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-extrabold text-sm text-slate-900">${g.group}</h4>
+              <span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-[10px] font-extrabold shrink-0">${g.tag}</span>
+            </div>
+            <ul class="space-y-1.5 text-slate-700 leading-relaxed" style="font-size:${tipFontSize}px">
+              ${g.items.map(it => `<li class="flex items-start gap-2"><span class="text-blue-600 font-black">•</span><span>${it}</span></li>`).join('')}
+            </ul>
+          </div>
+        `).join('') || '<div class="p-4 text-center text-xs text-slate-500">Không tìm thấy mẹo.</div>';
+      } catch (e) { console.error(e); }
+    }
+
+    // ==================== THI THỬ ĐỀ 25 CÂU ====================
+    function startMockExam() {
+      try {
+        const liet = QUESTIONS_BANK.filter(q => q.isLiet).sort(() => Math.random() - 0.5).slice(0, 3);
+        const others = QUESTIONS_BANK.filter(q => !q.isLiet).sort(() => Math.random() - 0.5).slice(0, 22);
+        examQuestions = [...liet, ...others].sort(() => Math.random() - 0.5);
+        examAnswers = {};
+        examIndex = 0;
+        examSecondsLeft = 1080;
+        document.getElementById('examIntroCard').classList.add('hidden');
+        document.getElementById('examResultBox').classList.add('hidden');
+        document.getElementById('examActiveBox').classList.remove('hidden');
+        clearInterval(examTimerInterval);
+        examTimerInterval = setInterval(() => {
+          examSecondsLeft--;
+          const m = Math.floor(examSecondsLeft / 60), s = examSecondsLeft % 60;
+          const timerEl = document.getElementById('examTimerText');
+          if (timerEl) timerEl.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+          if (examSecondsLeft <= 0) submitMockExam();
+        }, 1000);
+        renderExamQuestion();
+      } catch (e) { console.error(e); }
+    }
+
+    function renderExamQuestion() {
+      try {
+        const item = examQuestions[examIndex];
+        if (!item) return;
+        document.getElementById('examProgressText').textContent = `Câu ${examIndex + 1}/${examQuestions.length}`;
+        const chosen = examAnswers[item.id];
+        document.getElementById('examQuestionArea').innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${item.isLiet ? 'bg-rose-100 text-rose-700' : 'bg-blue-100 text-blue-700'}">${item.isLiet ? '🔥 ĐIỂM LIỆT' : 'CÂU THI THỬ'}</span>
+            <span class="text-[11px] text-slate-400">Mã #${item.id}</span>
+          </div>
+          <h3 class="font-extrabold text-sm text-slate-900 leading-snug">${item.q}</h3>
+          ${getQuestionSVG(item.id)}
+          <div class="space-y-2">
+            ${item.options.map((opt, idx) => `<button type="button" onclick="selectExamOption(${item.id}, ${idx})" class="w-full p-3 rounded-2xl border text-left text-xs flex items-start gap-2.5 ${chosen === idx ? 'bg-blue-50 border-blue-600 text-blue-950 font-bold' : 'bg-slate-50 border-slate-200 text-slate-800'}"><span class="w-6 h-6 rounded-lg bg-white border border-slate-300 flex items-center justify-center font-black text-xs shrink-0">${String.fromCharCode(65 + idx)}</span><span>${opt}</span></button>`).join('')}
+          </div>
+        `;
+      } catch (e) { console.error(e); }
+    }
+
+    function selectExamOption(qId, idx) { examAnswers[qId] = idx; renderExamQuestion(); }
+    function nextExamQuestion() { if (examIndex < examQuestions.length - 1) { examIndex++; renderExamQuestion(); } }
+    function prevExamQuestion() { if (examIndex > 0) { examIndex--; renderExamQuestion(); } }
+
+    function submitMockExam() {
+      try {
+        clearInterval(examTimerInterval);
+        let correct = 0, wrongLiet = 0;
+        const wrongs = [];
+        examQuestions.forEach(q => {
+          const ans = examAnswers[q.id];
+          if (ans === q.answer) correct++;
+          else {
+            if (q.isLiet) wrongLiet++;
+            wrongs.push({ q, ans });
+            if (!wrongQuestionIds.includes(q.id)) wrongQuestionIds.push(q.id);
+          }
+        });
+        try { localStorage.setItem('hlx_wrong_ids', JSON.stringify(wrongQuestionIds)); } catch (e) {}
+        const badge = document.getElementById('wrongCountBadge');
+        if (badge) badge.textContent = wrongQuestionIds.length;
+        const passed = correct >= 22 && wrongLiet === 0;
+        const reviewHtml = wrongs.length
+          ? wrongs.map(w => `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1"><div class="font-extrabold text-slate-900">${w.q.isLiet ? '🔥 [ĐIỂM LIỆT] ' : ''}${w.q.q}</div>${getQuestionSVG(w.q.id)}<div class="text-rose-700">Bạn chọn: <b>${w.ans !== undefined ? w.q.options[w.ans] : 'Chưa trả lời'}</b></div><div class="text-emerald-700">Đáp án đúng: <b>${w.q.options[w.q.answer]}</b></div><div class="text-slate-600">💡 ${w.q.explain}</div></div>`).join('')
+          : '<div class="p-3 rounded-2xl bg-emerald-50 text-emerald-800 font-bold text-xs text-center">Xuất sắc! Bạn trả lời đúng 100%.</div>';
+        document.getElementById('examActiveBox').classList.add('hidden');
+        const box = document.getElementById('examResultBox');
+        box.classList.remove('hidden');
+        box.innerHTML = `<div class="text-center space-y-2"><div class="inline-block px-3 py-1 rounded-full text-xs font-black ${passed ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${passed ? '🎉 CHÚC MỪNG: ĐẠT' : '⚠️ CHƯA ĐẠT'}</div><div class="text-3xl font-black text-slate-900">${correct}/${examQuestions.length}</div>${wrongLiet > 0 ? `<div class="text-xs font-extrabold text-rose-600">Cảnh báo: Sai ${wrongLiet} câu ĐIỂM LIỆT!</div>` : ''}</div><div class="space-y-2 max-h-80 overflow-y-auto">${reviewHtml}</div><div class="grid grid-cols-2 gap-2 pt-2"><button type="button" onclick="reviewWrongInBank()" class="py-2.5 rounded-2xl bg-rose-100 text-rose-800 font-extrabold text-xs">📌 Ôn lại câu sai</button><button type="button" onclick="startMockExam()" class="py-2.5 rounded-2xl bg-blue-600 text-white font-extrabold text-xs">🔄 Làm đề mới</button></div>`;
+      } catch (e) { console.error(e); }
+    }
+
+    function reviewWrongInBank() {
+      setTheorySubTab('bank');
+      showWrongOnly = true;
+      currentQuestionIndex = 0;
+      selectedOptionIndex = null;
+      renderTopicFilters();
+      renderQuestionCard();
+    }
+
+    // ==================== MÔ PHỎNG 120 TÌNH HUỐNG (TRẮC NGHIỆM) ====================
+    function getFilteredSims() {
+      if (currentSimChapter === 'all') return SIM_SCENARIOS;
+      return SIM_SCENARIOS.filter(s => s.ch === currentSimChapter);
+    }
+
+    function renderSimChapterFilters() {
+      try {
+        const bar = document.getElementById('simChapterBar');
+        if (!bar) return;
+        bar.innerHTML = SIM_CHAPTERS.map(c => {
+          const count = c.id === 'all' ? SIM_SCENARIOS.length : SIM_SCENARIOS.filter(s => s.ch === c.id).length;
+          const active = currentSimChapter === c.id;
+          return `<button type="button" onclick="selectSimChapter('${c.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition ${active ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200'}">${c.name} (${count})</button>`;
+        }).join('');
+      } catch (e) { console.error(e); }
+    }
+
+    function selectSimChapter(chId) {
+      currentSimChapter = chId;
+      currentSimIndex = 0;
+      simSelectedIndex = null;
+      renderSimChapterFilters();
+      renderSimScenario();
+    }
+
+    function renderSimScenario() {
+      try {
+        const list = getFilteredSims();
+        if (!list.length) return;
+        if (currentSimIndex >= list.length) currentSimIndex = 0;
+        const s = list[currentSimIndex];
+        document.getElementById('simCounterBadge').textContent = `${currentSimIndex + 1}/${list.length}`;
+        document.getElementById('simChapterBadge').textContent = s.chName;
+        document.getElementById('simSceneTag').textContent = s.tag;
+        document.getElementById('simTitle').textContent = s.title;
+        document.getElementById('simEmoji').textContent = s.emoji;
+        document.getElementById('simDesc').textContent = s.desc;
+        document.getElementById('simOptionsBox').innerHTML = s.options.map((opt, idx) => {
+          let cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-indigo-300';
+          if (simSelectedIndex !== null) {
+            if (idx === s.answer) cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+            else if (idx === simSelectedIndex) cls = 'bg-rose-50 border-rose-500 text-rose-950 font-bold';
+            else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+          }
+          return `<button type="button" onclick="chooseSim(${idx})" class="w-full p-3 rounded-2xl border text-left text-xs leading-relaxed flex items-start gap-2.5 transition ${cls}"><span class="w-6 h-6 rounded-lg bg-white border border-slate-300 flex items-center justify-center font-black text-xs shrink-0">${String.fromCharCode(65 + idx)}</span><span>${opt}</span></button>`;
+        }).join('');
+        const explainBox = document.getElementById('simExplainBox');
+        if (simSelectedIndex !== null) {
+          document.getElementById('simExplainText').textContent = s.tip;
+          explainBox.classList.remove('hidden');
+        } else {
+          explainBox.classList.add('hidden');
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    function chooseSim(idx) {
+      if (simSelectedIndex !== null) return;
+      simSelectedIndex = idx;
+      const s = getFilteredSims()[currentSimIndex];
+      if (!s) return;
+      renderSimScenario();
+      showToast(idx === s.answer ? 'Chính xác! Xử lý chuẩn!' : 'Chưa đúng, xem giải thích bên dưới!', idx === s.answer ? '✅' : '💡');
+    }
+
+    function nextSim() {
+      const l = getFilteredSims();
+      if (!l.length) return;
+      currentSimIndex = (currentSimIndex + 1) % l.length;
+      simSelectedIndex = null;
+      renderSimScenario();
+    }
+
+    function prevSim() {
+      const l = getFilteredSims();
+      if (!l.length) return;
+      currentSimIndex = (currentSimIndex - 1 + l.length) % l.length;
+      simSelectedIndex = null;
+      renderSimScenario();
+    }
+
+    // ==================== SA HÌNH & ĐƯỜNG TRƯỜNG ====================
+    function setYardMode(mode) {
+      try {
+        ['b2', 'b1', 'c1', 'road', 'wait'].forEach(m => {
+          const sec = document.getElementById('yard-' + m);
+          if (sec) sec.classList.add('hidden');
+          const btn = document.getElementById('yardbtn-' + m);
+          if (btn) {
+            btn.classList.remove('bg-slate-900', 'text-white');
+            btn.classList.add('text-slate-600');
+          }
+        });
+        const activeSec = document.getElementById('yard-' + mode);
+        if (activeSec) activeSec.classList.remove('hidden');
+        const active = document.getElementById('yardbtn-' + mode);
+        if (active) {
+          active.classList.remove('text-slate-600');
+          active.classList.add('bg-slate-900', 'text-white');
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    function renderYardLists() {
+      try {
+        const renderStepList = (arr, color) => arr.map(b => `
+          <div class="rounded-2xl bg-white p-3.5 border border-slate-200 shadow-sm space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-lg ${color} text-[11px] font-black">${b.num}</span>
+              <h4 class="font-extrabold text-sm text-slate-900">${b.name}</h4>
+            </div>
+            <ul class="space-y-1 text-xs text-slate-700 leading-relaxed">
+              ${b.steps.map(s => `<li>• ${s}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
+        const b2El = document.getElementById('saHinhB2List');
+        const b1El = document.getElementById('saHinhB1List');
+        const c1El = document.getElementById('saHinhC1List');
+        const dtEl = document.getElementById('duongTruongList');
+        if (b2El) b2El.innerHTML = renderStepList(SA_HINH_B2, 'bg-blue-100 text-blue-800');
+        if (b1El) b1El.innerHTML = renderStepList(SA_HINH_B1, 'bg-emerald-100 text-emerald-800');
+        if (c1El) c1El.innerHTML = renderStepList(SA_HINH_C1, 'bg-amber-100 text-amber-900');
+        if (dtEl) {
+          dtEl.innerHTML = DUONG_TRUONG_B2.map(d => `
+            <div class="rounded-2xl bg-white p-3.5 border border-slate-200 shadow-sm space-y-1.5">
+              <h4 class="font-black text-sm text-indigo-900">${d.step}</h4>
+              <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-100 text-xs text-indigo-950 font-medium">${d.say}</div>
+              <ul class="space-y-1 text-xs text-slate-700">${d.action.map(a => `<li>• ${a}</li>`).join('')}</ul>
+            </div>
+          `).join('');
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    function renderWaitRoom(idx) {
+      try {
+        const tabs = document.getElementById('waitRoomTabs');
+        const content = document.getElementById('waitRoomContent');
+        if (tabs) {
+          tabs.innerHTML = WAIT_ROOM_TABS.map((t, i) => `
+            <button type="button" onclick="renderWaitRoom(${i})" class="py-2 px-2 rounded-xl text-xs font-extrabold border ${i === idx ? 'bg-slate-900 text-amber-300 border-slate-900' : 'bg-white text-slate-700 border-slate-200'}">${t.title}</button>
+          `).join('');
+        }
+        if (content && WAIT_ROOM_TABS[idx]) content.innerHTML = WAIT_ROOM_TABS[idx].body;
+      } catch (e) { console.error(e); }
+    }
+
+    function startWaitTimer() {
+      clearInterval(waitTimerInterval);
+      waitTimerInterval = setInterval(() => {
+        waitSecondsLeft--;
+        const el = document.getElementById('waitTimerDisplay');
+        if (el) el.textContent = waitSecondsLeft;
+        if (waitSecondsLeft <= 0) {
+          clearInterval(waitTimerInterval);
+          showToast('Hết 60s! Tự tin lên xe nhé!', '🚀');
+        }
+      }, 1000);
+    }
+
+    function resetWaitTimer() {
+      clearInterval(waitTimerInterval);
+      waitSecondsLeft = 60;
+      const el = document.getElementById('waitTimerDisplay');
+      if (el) el.textContent = '60';
+    }
+
+    // ==================== KHỞI TẠO AN TOÀN KHI MỞ TRANG ====================
+    function initApp() {
+      try {
+        renderTopicFilters();
+        renderQuestionCard();
+        renderTips();
+        renderSimChapterFilters();
+        renderSimScenario();
+        renderYardLists();
+        renderWaitRoom(0);
+      } catch (e) {
+        console.error('initApp error:', e);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
