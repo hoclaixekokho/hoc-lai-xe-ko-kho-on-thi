@@ -269,6 +269,44 @@
           <button type="button" onclick="changeTipFontSize(-1)" class="w-9 h-9 rounded-xl bg-slate-100 font-black text-slate-700 text-xs">A-</button>
           <button type="button" onclick="changeTipFontSize(1)" class="w-9 h-9 rounded-xl bg-slate-900 font-black text-white text-xs">A+</button>
         </div>
+
+        <!-- Khung xem Sơ đồ tổng hợp 7 nhóm mẹo (mở sẵn + phóng to/thu nhỏ) -->
+        <div class="rounded-3xl bg-white p-3.5 border border-slate-200 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-900">🖼️ Sơ đồ tổng hợp 7 nhóm mẹo</h3>
+              <p class="text-[11px] text-slate-500">Bấm phóng to hoặc cuộn ảnh để xem chi tiết từng mẹo</p>
+            </div>
+            <button type="button" id="toggleSoDoBtn" onclick="toggleSoDoMeo()" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-[11px] font-extrabold active:scale-95 transition">
+              Thu gọn
+            </button>
+          </div>
+
+          <div id="soDoMeoBox" class="space-y-2">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="zoomSoDo(0.8)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold active:scale-95 transition">➖ Thu nhỏ</button>
+              <button type="button" onclick="zoomSoDo(1)" class="px-2.5 py-1.5 rounded-xl bg-blue-600 text-white text-[11px] font-extrabold active:scale-95 transition">100%</button>
+              <button type="button" onclick="zoomSoDo(1.35)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold active:scale-95 transition">➕ Phóng to</button>
+              <span id="soDoZoomLabel" class="ml-auto text-[11px] font-bold text-slate-500">100%</span>
+            </div>
+
+            <div class="overflow-auto rounded-2xl border border-slate-200 bg-slate-50 p-1.5 max-h-[70vh]">
+              <img
+                id="soDoMeoImg"
+                src="./so-do-7-meo.jpg"
+                alt="Sơ đồ tổng hợp 7 nhóm mẹo 600 câu luật giao thông"
+                class="w-full h-auto block rounded-xl origin-top-left transition-transform duration-200"
+                style="transform: scale(1);"
+                onerror="this.classList.add('hidden'); var fb = document.getElementById('soDoFallback'); if (fb) fb.classList.remove('hidden');"
+              />
+              <div id="soDoFallback" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 text-center space-y-1">
+                <div class="font-extrabold">⚠️ Chưa tải được ảnh sơ đồ</div>
+                <p>Hãy chắc chắn file <b>so-do-7-meo.jpg</b> đã nằm cùng thư mục với <b>index.html</b> trên kho GitHub.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div id="tipsContainer" class="space-y-2.5"></div>
       </div>
 
@@ -498,6 +536,8 @@
     } catch (e) { wrongQuestionIds = []; }
 
     let tipFontSize = 13;
+    let soDoScale = 1;
+    let soDoVisible = true;
 
     let examQuestions = [];
     let examAnswers = {};
@@ -1077,7 +1117,28 @@
       renderQuestionCard();
     }
 
-    // ==================== 7 NHÓM MẸO ====================
+    // ==================== 7 NHÓM MẸO & SƠ ĐỒ ====================
+    function toggleSoDoMeo() {
+      try {
+        soDoVisible = !soDoVisible;
+        const box = document.getElementById('soDoMeoBox');
+        const btn = document.getElementById('toggleSoDoBtn');
+        if (box) box.classList.toggle('hidden', !soDoVisible);
+        if (btn) btn.textContent = soDoVisible ? 'Thu gọn' : 'Xem sơ đồ';
+      } catch (e) { console.error(e); }
+    }
+
+    function zoomSoDo(val) {
+      try {
+        if (val === 1) soDoScale = 1;
+        else soDoScale = Math.max(0.7, Math.min(2.6, +(soDoScale * val).toFixed(2)));
+        const img = document.getElementById('soDoMeoImg');
+        const lbl = document.getElementById('soDoZoomLabel');
+        if (img) img.style.transform = `scale(${soDoScale})`;
+        if (lbl) lbl.textContent = Math.round(soDoScale * 100) + '%';
+      } catch (e) { console.error(e); }
+    }
+
     function changeTipFontSize(d) {
       tipFontSize = Math.min(18, Math.max(11, tipFontSize + d));
       renderTips();
