@@ -1057,6 +1057,7 @@
         showToast('Sổ câu sai đang trống!', '👏');
         return;
       }
+      trap80Mode = false;
       showWrongOnly = !showWrongOnly;
       currentQuestionIndex = 0;
       selectedOptionIndex = null;
@@ -1065,8 +1066,7 @@
     }
 
     function getFilteredQuestions() {
-  if (typeof trap80Mode !== 'undefined' && trap80Mode) {
-    return Array.isArray(window.TRAP_80) ? window.TRAP_80 : [];
+    if (typeof trap80Mode !== 'undefined' && trap80Mode && Array.isArray(window.TRAP_80) && window.TRAP_80.length) return window.TRAP_80;
   }
   if (showWrongOnly) return QUESTIONS_BANK.filter(q => wrongQuestionIds.includes(q.id));
   if (currentTopic === 'all') return QUESTIONS_BANK;
