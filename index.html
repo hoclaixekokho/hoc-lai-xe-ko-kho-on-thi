@@ -1466,5 +1466,49 @@
       initApp();
     }
   </script>
+  <script>
+(() => {
+  window.trap80Mode = false;
+
+  const getTrap80List = () =>
+    Array.isArray(window.TRAP_80) ? window.TRAP_80 : [];
+
+  window.openTrap80 = function openTrap80() {
+    const list = getTrap80List();
+    window.trap80Mode = true;
+    if (typeof showWrongOnly !== 'undefined') showWrongOnly = false;
+    if (typeof currentQuestionIndex !== 'undefined') currentQuestionIndex = 0;
+    if (typeof selectedOptionIndex !== 'undefined') selectedOptionIndex = null;
+
+    if (typeof switchTab === 'function') switchTab('theory');
+    if (typeof setTheorySubTab === 'function') setTheorySubTab('bank');
+    if (typeof renderTopicFilters === 'function') renderTopicFilters();
+    if (typeof renderQuestionCard === 'function') renderQuestionCard();
+
+    if (!list.length && typeof showToast === 'function') {
+      showToast('Chưa nạp được dữ liệu 80 câu bẫy (cau-bay-80.js)!', '⚠️');
+    }
+  };
+
+  if (typeof window.toggleWrongBook === 'function') {
+    const origToggleWrongBook = window.toggleWrongBook;
+    window.toggleWrongBook = function toggleWrongBookPatched() {
+      window.trap80Mode = false;
+      return origToggleWrongBook.apply(this, arguments);
+    };
+  }
+
+  if (typeof window.getFilteredQuestions === 'function') {
+    const origGetFiltered = window.getFilteredQuestions;
+    window.getFilteredQuestions = function getFilteredQuestionsPatched() {
+      if (window.trap80Mode) {
+        const list = getTrap80List();
+        return list.length ? list : origGetFiltered.apply(this, arguments);
+      }
+      return origGetFiltered.apply(this, arguments);
+    };
+  }
+})();
+</script>
 </body>
 </html>
