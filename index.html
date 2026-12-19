@@ -1058,10 +1058,13 @@
     }
 
     function getFilteredQuestions() {
-      if (showWrongOnly) return QUESTIONS_BANK.filter(q => wrongQuestionIds.includes(q.id));
-      if (currentTopic === 'all') return QUESTIONS_BANK;
-      return QUESTIONS_BANK.filter(q => q.topic === currentTopic);
-    }
+  if (typeof trap80Mode !== 'undefined' && trap80Mode) {
+    return Array.isArray(window.TRAP_80) ? window.TRAP_80 : [];
+  }
+  if (showWrongOnly) return QUESTIONS_BANK.filter(q => wrongQuestionIds.includes(q.id));
+  if (currentTopic === 'all') return QUESTIONS_BANK;
+  return QUESTIONS_BANK.filter(q => q.topic === currentTopic);
+}
 
     function renderQuestionCard() {
       try {
