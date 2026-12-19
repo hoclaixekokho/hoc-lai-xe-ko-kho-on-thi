@@ -609,10 +609,17 @@
       } catch (e) {}
     }
     function openTrap80() {
-  const data = Array.isArray(window.TRAP_80) ? window.TRAP_80 : [];
+  const list = Array.isArray(window.TRAP_80) ? window.TRAP_80 : [];
+  trap80Mode = true;
+  if (typeof showWrongOnly !== 'undefined') showWrongOnly = false;
+  if (typeof currentQuestionIndex !== 'undefined') currentQuestionIndex = 0;
+  if (typeof selectedOptionIndex !== 'undefined') selectedOptionIndex = null;
   if (typeof switchTab === 'function') switchTab('theory');
-  if (typeof renderQuestions === 'function') {
-    renderQuestions(data, '80 Câu Bẫy Thực Chiến');
+  if (typeof setTheorySubTab === 'function') setTheorySubTab('bank');
+  if (typeof renderTopicFilters === 'function') renderTopicFilters();
+  if (typeof renderQuestionCard === 'function') renderQuestionCard();
+  if (!list.length && typeof showToast === 'function') {
+    showToast('Chưa nạp được dữ liệu 80 câu bẫy!', '⚠️');
   }
 }
 
