@@ -179,6 +179,11 @@
           <div class="font-extrabold text-sm text-slate-900">Sa Hình B2, B1 &amp; C1</div>
           <div class="text-[11px] text-slate-500 mt-0.5">Đúng 11 bài &amp; lưu ý C1</div>
         </button>
+        <button type="button" onclick="openTrap80()" class="rounded-2xl bg-white p-3 text-left border border-slate-100 shadow-sm active:scale-[0.99] transition">
+  <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-black text-sm mb-2">80</div>
+  <div class="font-extrabold text-sm text-slate-900">80 Câu Bẫy Thực Chiến</div>
+  <div class="text-[11px] text-slate-500 mt-0.5">Bẫy đọc lướt, vạch kẻ &amp; SVG</div>
+</button>
 
         <button type="button" onclick="switchTab('yard', 'road')" class="col-span-2 p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-amber-400 active:scale-[0.98] text-left transition flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-bold shrink-0">🚘</div>
@@ -603,12 +608,19 @@
         }
       } catch (e) {}
     }
+    function openTrap80() {
+  const data = Array.isArray(window.TRAP_80) ? window.TRAP_80 : [];
+  if (typeof switchTab === 'function') switchTab('theory');
+  if (typeof renderQuestions === 'function') {
+    renderQuestions(data, '80 Câu Bẫy Thực Chiến');
+  }
+}
 
     // ==================== DỮ LIỆU =====================
     const QUESTION_TOPICS = [
   { id: 'all' }, { id: 'liet' }, { id: 'tocdo' }, { id: 'bienbao' },
   { id: 'rap' }, { id: 'nhanh' }, { id: 'tinhtoan' }, { id: 'congan' },
-  { id: 'trap80', name: '80 câu bẫy thực chiến' }
+  { id: 'trap80', name: '80 Câu Bẫy Thực Chiến' }
 ];
 
     const SIM_CHAPTERS = [
