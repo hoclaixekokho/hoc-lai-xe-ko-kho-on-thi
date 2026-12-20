@@ -42,7 +42,6 @@
     }
     .animate-blink-d { animation: blinkD 0.9s infinite; }
   </style>
-<script src="cau-bay-80.js"></script>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-100 text-slate-900">
 
@@ -531,7 +530,6 @@
     let currentQuestionIndex = 0;
     let selectedOptionIndex = null;
     let wrongQuestionIds = [];
-    let trap80Mode = false;
     try {
       const saved = localStorage.getItem('hlx_wrong_ids');
       if (saved) wrongQuestionIds = JSON.parse(saved) || [];
@@ -937,17 +935,7 @@
         showToast('Đã sẵn sàng sao chép link!', '✅');
       }
     }
-function openTrap80() {
-  if (!Array.isArray(window.TRAP_80) || !window.TRAP_80.length) return;
-  trap80Mode = true;
-  showWrongOnly = false;
-  currentQuestionIndex = 0;
-  selectedOptionIndex = null;
-  switchTab('theory');
-  setTheorySubTab('bank');
-  renderTopicFilters();
-  renderQuestionCard();
-}
+
     // ==================== ĐIỀU HƯỚNG TAB (BỌC TRY/CATCH) ====================
     function switchTab(tabName, subMode) {
       try {
@@ -1049,7 +1037,6 @@ function openTrap80() {
         showToast('Sổ câu sai đang trống!', '👏');
         return;
       }
-  trap80Mode = false;
       showWrongOnly = !showWrongOnly;
       currentQuestionIndex = 0;
       selectedOptionIndex = null;
@@ -1058,9 +1045,6 @@ function openTrap80() {
     }
 
     function getFilteredQuestions() {
-  if (trap80Mode && Array.isArray(window.TRAP_80) && window.TRAP_80.length) {
-    return window.TRAP_80;
-  }
       if (showWrongOnly) return QUESTIONS_BANK.filter(q => wrongQuestionIds.includes(q.id));
       if (currentTopic === 'all') return QUESTIONS_BANK;
       return QUESTIONS_BANK.filter(q => q.topic === currentTopic);
