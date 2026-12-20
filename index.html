@@ -238,10 +238,11 @@
 
     <!-- ==================== TAB 2: LÝ THUYẾT ==================== -->
     <section id="tab-theory" class="hidden space-y-3.5">
-      <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm">
-        <button type="button" id="subbtn-bank" onclick="setTheorySubTab('bank')" class="py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition bg-slate-900 text-white">
+      <div class="grid grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+        <button type="button" id="subbtn-bank" onclick="trap80Mode=false;setTheorySubTab('bank')" class="py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition bg-slate-900 text-white">
           80 Câu Hay Sai
         </button>
+<button type="button" id="subbtn-trap80" onclick="openTrap80()" class="py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition bg-amber-500 text-white">80 Câu Bẫy</button>
         <button type="button" id="subbtn-tips" onclick="setTheorySubTab('tips')" class="py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition text-slate-600 hover:bg-slate-100">
           7 Nhóm Mẹo
         </button>
