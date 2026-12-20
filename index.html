@@ -42,6 +42,7 @@
     }
     .animate-blink-d { animation: blinkD 0.9s infinite; }
   </style>
+<script src="cau-bay-80.js"></script>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-100 text-slate-900">
 
@@ -161,7 +162,11 @@
           <div class="font-extrabold text-sm text-slate-900">80 Câu Hay Sai</div>
           <div class="text-[11px] text-slate-500 mt-0.5">Điểm liệt &amp; hình SVG</div>
         </button>
-
+<button type="button" onclick="openTrap80()" class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-blue-400 active:scale-[0.98] text-left transition">
+  <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg font-bold mb-2">⚠️</div>
+  <div class="font-extrabold text-sm text-slate-900">80 Câu Bẫy Thực Chiến</div>
+  <div class="text-[11px] text-slate-500 mt-0.5">Câu gài &amp; lỗi hay trượt</div>
+</button>
         <button type="button" onclick="switchTab('theory', 'exam')" class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-blue-400 active:scale-[0.98] text-left transition">
           <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-lg font-bold mb-2">📝</div>
           <div class="font-extrabold text-sm text-slate-900">Thi Thử Đề (25 Câu)</div>
@@ -528,6 +533,7 @@
     let currentTopic = 'all';
     let showWrongOnly = false;
     let currentQuestionIndex = 0;
+    let trap80Mode = false;
     let selectedOptionIndex = null;
     let wrongQuestionIds = [];
     try {
@@ -935,7 +941,17 @@
         showToast('Đã sẵn sàng sao chép link!', '✅');
       }
     }
-
+function openTrap80() {
+  if (!Array.isArray(window.TRAP_80) || !window.TRAP_80.length) return;
+  trap80Mode = true;
+  showWrongOnly = false;
+  currentQuestionIndex = 0;
+  selectedOptionIndex = null;
+  switchTab('theory');
+  setTheorySubTab('bank');
+  renderTopicFilters();
+  renderQuestionCard();
+}
     // ==================== ĐIỀU HƯỚNG TAB (BỌC TRY/CATCH) ====================
     function switchTab(tabName, subMode) {
       try {
@@ -1037,6 +1053,7 @@
         showToast('Sổ câu sai đang trống!', '👏');
         return;
       }
+  trap80Mode = false;
       showWrongOnly = !showWrongOnly;
       currentQuestionIndex = 0;
       selectedOptionIndex = null;
@@ -1045,6 +1062,9 @@
     }
 
     function getFilteredQuestions() {
+  if (trap80Mode && Array.isArray(window.TRAP_80) && window.TRAP_80.length) {
+    return window.TRAP_80;
+  }
       if (showWrongOnly) return QUESTIONS_BANK.filter(q => wrongQuestionIds.includes(q.id));
       if (currentTopic === 'all') return QUESTIONS_BANK;
       return QUESTIONS_BANK.filter(q => q.topic === currentTopic);
