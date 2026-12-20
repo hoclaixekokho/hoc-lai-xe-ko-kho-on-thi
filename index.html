@@ -179,11 +179,6 @@
           <div class="font-extrabold text-sm text-slate-900">Sa Hình B2, B1 &amp; C1</div>
           <div class="text-[11px] text-slate-500 mt-0.5">Đúng 11 bài &amp; lưu ý C1</div>
         </button>
-        <button type="button" onclick="openTrap80()" class="rounded-2xl bg-white p-3 text-left border border-slate-100 shadow-sm active:scale-[0.99] transition">
-  <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-black text-sm mb-2">80</div>
-  <div class="font-extrabold text-sm text-slate-900">80 Câu Bẫy Thực Chiến</div>
-  <div class="text-[11px] text-slate-500 mt-0.5">Bẫy đọc lướt, vạch kẻ &amp; SVG</div>
-</button>
 
         <button type="button" onclick="switchTab('yard', 'road')" class="col-span-2 p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-amber-400 active:scale-[0.98] text-left transition flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-bold shrink-0">🚘</div>
@@ -608,27 +603,12 @@
         }
       } catch (e) {}
     }
-    function openTrap80() {
-  const list = Array.isArray(window.TRAP_80) ? window.TRAP_80 : [];
-  trap80Mode = true;
-  if (typeof showWrongOnly !== 'undefined') showWrongOnly = false;
-  if (typeof currentQuestionIndex !== 'undefined') currentQuestionIndex = 0;
-  if (typeof selectedOptionIndex !== 'undefined') selectedOptionIndex = null;
-  if (typeof switchTab === 'function') switchTab('theory');
-  if (typeof setTheorySubTab === 'function') setTheorySubTab('bank');
-  if (typeof renderTopicFilters === 'function') renderTopicFilters();
-  if (typeof renderQuestionCard === 'function') renderQuestionCard();
-  if (!list.length && typeof showToast === 'function') {
-    showToast('Chưa nạp được dữ liệu 80 câu bẫy!', '⚠️');
-  }
-}
 
-    // ==================== DỮ LIỆU =====================
+    // ==================== DỮ LIỆU ====================
     const QUESTION_TOPICS = [
-  { id: 'all' }, { id: 'liet' }, { id: 'tocdo' }, { id: 'bienbao' },
-  { id: 'rap' }, { id: 'nhanh' }, { id: 'tinhtoan' }, { id: 'congan' },
-  { id: 'trap80', name: '80 Câu Bẫy Thực Chiến' }
-];
+      { id: 'all' }, { id: 'liet' }, { id: 'tocdo' }, { id: 'bienbao' },
+      { id: 'rap' }, { id: 'nhanh' }, { id: 'tinhtoan' }, { id: 'congan' }
+    ];
 
     const SIM_CHAPTERS = [
       { id: 'all', name: 'Tất cả' },
@@ -1057,7 +1037,6 @@
         showToast('Sổ câu sai đang trống!', '👏');
         return;
       }
-      trap80Mode = false;
       showWrongOnly = !showWrongOnly;
       currentQuestionIndex = 0;
       selectedOptionIndex = null;
@@ -1066,12 +1045,10 @@
     }
 
     function getFilteredQuestions() {
-    if (typeof trap80Mode !== 'undefined' && trap80Mode && Array.isArray(window.TRAP_80) && window.TRAP_80.length) return window.TRAP_80;
-  }
-  if (showWrongOnly) return QUESTIONS_BANK.filter(q => wrongQuestionIds.includes(q.id));
-  if (currentTopic === 'all') return QUESTIONS_BANK;
-  return QUESTIONS_BANK.filter(q => q.topic === currentTopic);
-}
+      if (showWrongOnly) return QUESTIONS_BANK.filter(q => wrongQuestionIds.includes(q.id));
+      if (currentTopic === 'all') return QUESTIONS_BANK;
+      return QUESTIONS_BANK.filter(q => q.topic === currentTopic);
+    }
 
     function renderQuestionCard() {
       try {
@@ -1466,49 +1443,5 @@
       initApp();
     }
   </script>
-  <script>
-(() => {
-  window.trap80Mode = false;
-
-  const getTrap80List = () =>
-    Array.isArray(window.TRAP_80) ? window.TRAP_80 : [];
-
-  window.openTrap80 = function openTrap80() {
-    const list = getTrap80List();
-    window.trap80Mode = true;
-    if (typeof showWrongOnly !== 'undefined') showWrongOnly = false;
-    if (typeof currentQuestionIndex !== 'undefined') currentQuestionIndex = 0;
-    if (typeof selectedOptionIndex !== 'undefined') selectedOptionIndex = null;
-
-    if (typeof switchTab === 'function') switchTab('theory');
-    if (typeof setTheorySubTab === 'function') setTheorySubTab('bank');
-    if (typeof renderTopicFilters === 'function') renderTopicFilters();
-    if (typeof renderQuestionCard === 'function') renderQuestionCard();
-
-    if (!list.length && typeof showToast === 'function') {
-      showToast('Chưa nạp được dữ liệu 80 câu bẫy (cau-bay-80.js)!', '⚠️');
-    }
-  };
-
-  if (typeof window.toggleWrongBook === 'function') {
-    const origToggleWrongBook = window.toggleWrongBook;
-    window.toggleWrongBook = function toggleWrongBookPatched() {
-      window.trap80Mode = false;
-      return origToggleWrongBook.apply(this, arguments);
-    };
-  }
-
-  if (typeof window.getFilteredQuestions === 'function') {
-    const origGetFiltered = window.getFilteredQuestions;
-    window.getFilteredQuestions = function getFilteredQuestionsPatched() {
-      if (window.trap80Mode) {
-        const list = getTrap80List();
-        return list.length ? list : origGetFiltered.apply(this, arguments);
-      }
-      return origGetFiltered.apply(this, arguments);
-    };
-  }
-})();
-</script>
 </body>
 </html>
