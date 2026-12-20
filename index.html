@@ -1085,7 +1085,7 @@ function openTrap80() {
         }
         if (currentQuestionIndex >= list.length) currentQuestionIndex = 0;
         const item = list[currentQuestionIndex];
-        if (counter) counter.textContent = `${showWrongOnly ? '📌 Sổ câu sai' : 'Câu'} ${currentQuestionIndex + 1}/${list.length}`;
+        if (counter) counter.textContent = `${trap80Mode ? '⚠️ Bẫy 80' : (showWrongOnly ? '📌 Sổ câu sai' : 'Câu')} ${currentQuestionIndex + 1}/${list.length}`;
         const optionsHtml = item.options.map((opt, idx) => {
           let cls = 'bg-slate-50 border-slate-200 text-slate-800';
           if (selectedOptionIndex !== null) {
