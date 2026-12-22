@@ -991,15 +991,26 @@ function start15mDrill(mode) {
   if (mode === 'trap') {
     trap80Mode = true;
     showWrongOnly = false;
-    if (typeof setTheorySubTab === 'function') setTheorySubTab('bank');
-if (typeof currentTopicFilter !== 'undefined') currentTopicFilter = 'all';
       if (typeof switchTab === 'function') switchTab('theory');
-  if (Array.isArray(window.TRAP_80) && window.TRAP_80.length) {
+  if (typeof setTheorySubTab === 'function') setTheorySubTab('bank');
+  if (typeof currentTopicFilter !== 'undefined') currentTopicFilter = 'all';
+
+  const trapList = Array.isArray(window.TRAP_80)
+    ? window.TRAP_80
+    : (typeof TRAP_80 !== 'undefined' && Array.isArray(TRAP_80) ? TRAP_80 : null);
+
+  if (trapList && trapList.length) {
+    trap80Mode = true;
+    showWrongOnly = false;
+    currentQuestionIndex = 0;
+    selectedOptionIndex = null;
     if (typeof renderTopicFilters === 'function') renderTopicFilters();
     if (typeof renderQuestionCard === 'function') renderQuestionCard();
     return;
   }
-  if (typeof showToast === 'function') showToast('Chưa tải được bộ 80 câu bẫy!', '⚠️');
+
+  trap80Mode = false;
+  if (typeof showToast === 'function') showToast('Không thấy mảng TRAP_80 trong cau-bay-80.js', '⚠️');
   return;
   } else if (mode === 'wrong') {
     trap80Mode = false;
