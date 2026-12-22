@@ -1161,11 +1161,15 @@ function start15mDrill(mode) {
         if (counter) counter.textContent = `${showWrongOnly ? '📌 Sổ câu sai' : 'Câu'} ${currentQuestionIndex + 1}/${list.length}`;
         const optionsHtml = item.options.map((opt, idx) => {
           let cls = 'bg-slate-50 border-slate-200 text-slate-800';
-          if (selectedOptionIndex !== null) {
-            if (idx === item.answer) cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
-            else if (idx === selectedOptionIndex) cls = 'bg-rose-50 border-rose-500 text-rose-950 font-bold';
-            else cls = 'bg-slate-50 border-slate-200 text-slate-400';
-          }
+          const ansMap = { A: 0, B: 1, C: 2, D: 3, '0': 0, '1': 1, '2': 2, '3': 3 };
+const correctIdx = typeof item.answer === 'number'
+  ? item.answer
+  : ansMap[String(item.answer ?? '').trim().toUpperCase()];
+if (selectedOptionIndex !== null) {
+  if (typeof correctIdx === 'number' && idx === correctIdx) cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+  else if (idx === selectedOptionIndex) cls = 'bg-rose-50 border-rose-500 text-rose-950 font-bold';
+  else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+}
           return `<button type="button" onclick="chooseQuestionOption(${idx})" class="w-full p-3 rounded-2xl border text-left text-xs leading-relaxed flex items-start gap-2.5 ${cls}"><span class="w-6 h-6 rounded-lg bg-white border border-slate-300 flex items-center justify-center font-black text-xs shrink-0">${String.fromCharCode(65 + idx)}</span><span>${opt}</span></button>`;
         }).join('');
         const tipText = item.tip || item.meo || item.note || '';
