@@ -1168,9 +1168,13 @@ function start15mDrill(mode) {
           }
           return `<button type="button" onclick="chooseQuestionOption(${idx})" class="w-full p-3 rounded-2xl border text-left text-xs leading-relaxed flex items-start gap-2.5 ${cls}"><span class="w-6 h-6 rounded-lg bg-white border border-slate-300 flex items-center justify-center font-black text-xs shrink-0">${String.fromCharCode(65 + idx)}</span><span>${opt}</span></button>`;
         }).join('');
-        const explainHtml = selectedOptionIndex !== null
-          ? `<div class="p-3 rounded-2xl bg-blue-50 border border-blue-200 text-xs text-blue-950 leading-relaxed space-y-1"><div><b>💡 Giải thích:</b> ${item.explain}</div><div class="text-amber-800 font-semibold"><b>⚡ Mẹo nhớ:</b> ${item.tip}</div></div>`
-          : '';
+        const tipText = item.tip || item.meo || item.note || '';
+const tipHtml = tipText
+  ? `<div class="text-amber-800 font-semibold"><b>⚡ Mẹo nhớ:</b> ${tipText}</div>`
+  : '';
+const explainHtml = selectedOptionIndex !== null
+  ? `<div class="p-3 rounded-2xl bg-blue-50 border border-blue-200 text-xs text-blue-950 leading-relaxed space-y-1"><div><b>💡 Giải thích:</b> ${item.explain || ''}</div>${tipHtml}</div>`
+  : '';
         card.innerHTML = `<div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${item.isLiet ? 'bg-rose-100 text-rose-700' : 'bg-blue-100 text-blue-700'}">${item.isLiet ? '🔥 ĐIỂM LIỆT' : 'CÂU HAY SAI'}</span><span class="text-[11px] text-slate-400">Mã #${item.id}</span></div><h3 class="font-extrabold text-sm text-slate-900 leading-snug">${item.q}</h3>${getQuestionSVG(item.id)}<div class="space-y-2">${optionsHtml}</div>${explainHtml}`;
       } catch (e) { console.error(e); }
     }
