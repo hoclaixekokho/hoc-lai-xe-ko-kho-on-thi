@@ -42,7 +42,6 @@
     }
     .animate-blink-d { animation: blinkD 0.9s infinite; }
   </style>
-<script src="cau-bay-80.js"></script>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-100 text-slate-900">
 
@@ -162,11 +161,7 @@
           <div class="font-extrabold text-sm text-slate-900">80 Câu Hay Sai</div>
           <div class="text-[11px] text-slate-500 mt-0.5">Điểm liệt &amp; hình SVG</div>
         </button>
-<button type="button" onclick="openTrap80()" class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-blue-400 active:scale-[0.98] text-left transition">
-  <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg font-bold mb-2">⚠️</div>
-  <div class="font-extrabold text-sm text-slate-900">80 Câu Bẫy Thực Chiến</div>
-  <div class="text-[11px] text-slate-500 mt-0.5">Câu gài &amp; lỗi hay trượt</div>
-</button>
+
         <button type="button" onclick="switchTab('theory', 'exam')" class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-blue-400 active:scale-[0.98] text-left transition">
           <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-lg font-bold mb-2">📝</div>
           <div class="font-extrabold text-sm text-slate-900">Thi Thử Đề (25 Câu)</div>
@@ -238,11 +233,10 @@
 
     <!-- ==================== TAB 2: LÝ THUYẾT ==================== -->
     <section id="tab-theory" class="hidden space-y-3.5">
-      <div class="grid grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm">
-        <button type="button" id="subbtn-bank" onclick="trap80Mode=false;showWrongOnly=false;currentQuestionIndex=0;selectedOptionIndex=null;setTheorySubTab('bank');renderTopicFilters();renderQuestionCard();" class="py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition bg-slate-900 text-white">
+      <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+        <button type="button" id="subbtn-bank" onclick="setTheorySubTab('bank')" class="py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition bg-slate-900 text-white">
           80 Câu Hay Sai
         </button>
-<button type="button" id="subbtn-trap80" onclick="openTrap80()" class="py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition bg-amber-500 text-white">80 Câu Bẫy</button>
         <button type="button" id="subbtn-tips" onclick="setTheorySubTab('tips')" class="py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition text-slate-600 hover:bg-slate-100">
           7 Nhóm Mẹo
         </button>
@@ -534,7 +528,6 @@
     let currentTopic = 'all';
     let showWrongOnly = false;
     let currentQuestionIndex = 0;
-    let trap80Mode = false;
     let selectedOptionIndex = null;
     let wrongQuestionIds = [];
     try {
@@ -942,21 +935,7 @@
         showToast('Đã sẵn sàng sao chép link!', '✅');
       }
     }
-function openTrap80() {
-  if (!Array.isArray(window.TRAP_80) || !window.TRAP_80.length) return;
-  trap80Mode = true;
-  showWrongOnly = false;
-  currentQuestionIndex = 0;
-  selectedOptionIndex = null;
-  switchTab('theory');
-  setTheorySubTab('bank');
-  renderTopicFilters();
-  renderQuestionCard();
-const bBank = document.getElementById('subbtn-bank');
-const bTrap = document.getElementById('subbtn-trap80');
-if (bBank) bBank.className = 'py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition text-slate-600 hover:bg-slate-100';
-if (bTrap) bTrap.className = 'py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition bg-amber-500 text-white ring-2 ring-amber-300';
-}
+
     // ==================== ĐIỀU HƯỚNG TAB (BỌC TRY/CATCH) ====================
     function switchTab(tabName, subMode) {
       try {
@@ -1058,7 +1037,6 @@ if (bTrap) bTrap.className = 'py-2 px-1.5 rounded-xl text-[11px] font-extrabold 
         showToast('Sổ câu sai đang trống!', '👏');
         return;
       }
-  trap80Mode = false;
       showWrongOnly = !showWrongOnly;
       currentQuestionIndex = 0;
       selectedOptionIndex = null;
@@ -1067,9 +1045,6 @@ if (bTrap) bTrap.className = 'py-2 px-1.5 rounded-xl text-[11px] font-extrabold 
     }
 
     function getFilteredQuestions() {
-  if (trap80Mode && Array.isArray(window.TRAP_80) && window.TRAP_80.length) {
-    return window.TRAP_80;
-  }
       if (showWrongOnly) return QUESTIONS_BANK.filter(q => wrongQuestionIds.includes(q.id));
       if (currentTopic === 'all') return QUESTIONS_BANK;
       return QUESTIONS_BANK.filter(q => q.topic === currentTopic);
@@ -1090,15 +1065,7 @@ if (bTrap) bTrap.className = 'py-2 px-1.5 rounded-xl text-[11px] font-extrabold 
         }
         if (currentQuestionIndex >= list.length) currentQuestionIndex = 0;
         const item = list[currentQuestionIndex];
-const isTrap = Boolean(trap80Mode && Array.isArray(window.TRAP_80) && list === window.TRAP_80);
-const cardTag = isTrap ? (item.tag || '80 CÂU BẪY') : (showWrongOnly ? 'SỔ CÂU SAI' : 'CÂU HAY SAI');
-const cardCode = isTrap
-  ? (item.code || item.id || (81 + currentQuestionIndex))
-  : (item.id || (currentQuestionIndex + 1));
-const diagramHtml = item.svg
-  ? `<div class="mb-3 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 p-2">${item.svg}</div>`
-  : '';
-        if (counter) counter.textContent = `${trap80Mode ? '⚠️ Bẫy 80' : (showWrongOnly ? '📌 Sổ câu sai' : 'Câu')} ${currentQuestionIndex + 1}/${list.length}`;
+        if (counter) counter.textContent = `${showWrongOnly ? '📌 Sổ câu sai' : 'Câu'} ${currentQuestionIndex + 1}/${list.length}`;
         const optionsHtml = item.options.map((opt, idx) => {
           let cls = 'bg-slate-50 border-slate-200 text-slate-800';
           if (selectedOptionIndex !== null) {
@@ -1111,7 +1078,7 @@ const diagramHtml = item.svg
         const explainHtml = selectedOptionIndex !== null
           ? `<div class="p-3 rounded-2xl bg-blue-50 border border-blue-200 text-xs text-blue-950 leading-relaxed space-y-1"><div><b>💡 Giải thích:</b> ${item.explain}</div><div class="text-amber-800 font-semibold"><b>⚡ Mẹo nhớ:</b> ${item.tip}</div></div>`
           : '';
-        card.innerHTML = `<div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${item.isLiet ? 'bg-rose-100 text-rose-700' : 'bg-blue-100 text-blue-700'}>${item.isLiet ? '🔥 ĐIỂM LIỆT' : cardTag}</span><span class="text-[11px] text-slate-400">${isTrap ? cardCode : 'Mã #' + cardCode}</span></div><h3 class="font-extrabold text-sm text-slate-900 leading-snug">${item.q}</h3>${isTrap ? diagramHtml : getQuestionSVG(item.id)}<div class="space-y-2">${optionsHtml}</div>${explainHtml}`;
+        card.innerHTML = `<div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${item.isLiet ? 'bg-rose-100 text-rose-700' : 'bg-blue-100 text-blue-700'}">${item.isLiet ? '🔥 ĐIỂM LIỆT' : 'CÂU HAY SAI'}</span><span class="text-[11px] text-slate-400">Mã #${item.id}</span></div><h3 class="font-extrabold text-sm text-slate-900 leading-snug">${item.q}</h3>${getQuestionSVG(item.id)}<div class="space-y-2">${optionsHtml}</div>${explainHtml}`;
       } catch (e) { console.error(e); }
     }
 
