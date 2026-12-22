@@ -992,10 +992,15 @@ function start15mDrill(mode) {
     trap80Mode = true;
     showWrongOnly = false;
     if (typeof setTheorySubTab === 'function') setTheorySubTab('bank');
-    if (typeof openTrap80 === 'function') {
-      openTrap80();
-      return;
-    }
+if (typeof currentTopicFilter !== 'undefined') currentTopicFilter = 'all';
+      if (typeof switchTab === 'function') switchTab('theory');
+  if (Array.isArray(window.TRAP_80) && window.TRAP_80.length) {
+    if (typeof renderTopicFilters === 'function') renderTopicFilters();
+    if (typeof renderQuestionCard === 'function') renderQuestionCard();
+    return;
+  }
+  if (typeof showToast === 'function') showToast('Chưa tải được bộ 80 câu bẫy!', '⚠️');
+  return;
   } else if (mode === 'wrong') {
     trap80Mode = false;
     showWrongOnly = true;
