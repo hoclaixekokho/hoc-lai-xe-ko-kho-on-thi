@@ -747,7 +747,27 @@
       explain: it.e,
       tip: it.tip
     }));
-
+function updateWrongTagCounts(bank) {
+  const list = Array.isArray(bank) ? bank : [];
+  const matchTag = (q, tag) => {
+    const raw = String(q.tag || q.topic || q.group || q.category || '').toLowerCase();
+    if (tag === 'all') return true;
+    if (tag === 'liet') return Boolean(q.isLiet) || raw.includes('liệt');
+    if (tag === 'speed') return raw.includes('tốc độ') || raw.includes('kdc') || raw.includes('khoảng cách');
+    if (tag === 'sign') return raw.includes('biển báo') || raw.includes('sa hình');
+    if (tag === 'phrase') return raw.includes('cụm từ') || raw.includes('rập');
+    if (tag === 'quick') return raw.includes('chọn nhanh') || raw.includes('nhanh');
+    if (tag === 'calc') return raw.includes('tính') || raw.includes('nồng độ') || raw.includes('tuổi');
+    if (tag === 'special') return raw.includes('cả') || raw.includes('đặc biệt');
+    return false;
+  };
+  document.querySelectorAll('[data-tag]').forEach((btn) => {
+    const tag = btn.getAttribute('data-tag');
+    const count = list.filter((q) => matchTag(q, tag)).length;
+    const badge = btn.querySelector('.tag-count');
+    if (badge) badge.textContent = String(count);
+  });
+}
     function getQuestionSVG(id) {
       const wrap = (svg, caption) => `
         <div class="my-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center gap-1.5">
