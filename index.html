@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Học Lái Xe Ko Khó — Thầy Hà Long Biên</title>
-  <meta name="description" content="Ôn thi lý thuyết 80 câu hay sai, 7 nhóm mẹo, thi thử đề, mô phỏng 120 tình huống trắc nghiệm, sa hình B1/B2/C1 và đường trường cùng Thầy Hà Long Biên." />
+  <meta name="description" content="Ôn thi lý thuyết 170 câu hay sai, 7 nhóm mẹo, thi thử đề, mô phỏng 120 tình huống trắc nghiệm, sa hình B1/B2/C1 và đường trường cùng Thầy Hà Long Biên." />
 
   <!-- PWA & Icon chuẩn iOS / Android -->
   <link rel="apple-touch-icon" sizes="180x180" href="icon.PNG" />
@@ -18,7 +18,7 @@
   <!-- Open Graph / Chia sẻ Zalo & Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Học Lái Xe Ko Khó — Thầy Hà Long Biên" />
-  <meta property="og:description" content="Ôn thi 80 câu hay sai, 7 nhóm mẹo, mô phỏng 120 TH trắc nghiệm, sa hình B1/B2/C1 & đường trường thực chiến." />
+  <meta property="og:description" content="Ôn thi 170 câu hay sai, 7 nhóm mẹo, mô phỏng 120 TH trắc nghiệm, sa hình B1/B2/C1 & đường trường thực chiến." />
   <meta property="og:image" content="icon.PNG" />
 
   <!-- Tailwind CSS & Font Inter -->
@@ -158,7 +158,7 @@
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" onclick="switchTab('theory', 'bank')" class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-blue-400 active:scale-[0.98] text-left transition">
           <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg font-bold mb-2">🎯</div>
-          <div class="font-extrabold text-sm text-slate-900">80 Câu Hay Sai</div>
+          <div class="font-extrabold text-sm text-slate-900">170 câu hay sai</div>
           <div class="text-[11px] text-slate-500 mt-0.5">Điểm liệt &amp; hình SVG</div>
         </button>
 
@@ -235,7 +235,7 @@
     <section id="tab-theory" class="hidden space-y-3.5">
       <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm">
         <button type="button" id="subbtn-bank" onclick="setTheorySubTab('bank')" class="py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition bg-slate-900 text-white">
-          80 Câu Hay Sai
+          170 Câu Hay Sai
         </button>
         <button type="button" id="subbtn-tips" onclick="setTheorySubTab('tips')" class="py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition text-slate-600 hover:bg-slate-100">
           7 Nhóm Mẹo
@@ -245,11 +245,11 @@
         </button>
       </div>
 
-      <!-- 2A. 80 Câu Hay Sai -->
+      <!-- 2A. 170 Câu Hay Sai -->
       <div id="theory-bank" class="space-y-3">
         <div id="topicFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
         <div class="flex items-center justify-between px-1 text-xs">
-          <span id="questionCounterText" class="font-bold text-slate-600">Câu 1/80</span>
+          <span id="questionCounterText" class="font-bold text-slate-600">Câu 1/170</span>
           <button type="button" onclick="toggleWrongBook()" class="px-2.5 py-1 rounded-xl bg-rose-100 text-rose-700 font-extrabold flex items-center gap-1">
             <span>📌 Sổ câu sai:</span>
             <span id="wrongCountBadge">0</span>
@@ -310,13 +310,13 @@
         <div id="tipsContainer" class="space-y-2.5"></div>
       </div>
 
-      <!-- 2C. Thi Thử Đề (25 câu ngẫu nhiên từ 80 câu) -->
+      <!-- 2C. Thi Thử Đề (25 câu ngẫu nhiên từ 170 câu) -->
       <div id="theory-exam" class="hidden space-y-3">
         <div id="examIntroCard" class="rounded-3xl bg-white p-5 border border-slate-200 shadow-sm text-center space-y-3">
           <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-700 mx-auto flex items-center justify-center text-2xl font-black">📝</div>
           <h2 class="text-base font-black text-slate-900">Đề Thi Thử Sát Hạch (25 Câu)</h2>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Bốc ngẫu nhiên <b>25 câu</b> từ kho <b>80 câu hay sai</b> (có 3 câu điểm liệt). Thời gian làm bài <b>18 phút</b>. Đạt khi đúng <b>≥ 22/25</b> và không sai câu điểm liệt.
+            Bốc ngẫu nhiên <b>25 câu</b> từ kho <b>170 câu hay sai</b> (có 3 câu điểm liệt). Thời gian làm bài <b>18 phút</b>. Đạt khi đúng <b>≥ 22/25</b> và không sai câu điểm liệt.
           </p>
           <button type="button" onclick="startMockExam()" class="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow active:scale-95 transition">
             🚀 Bắt Đầu Làm Đề 25 Câu
@@ -735,6 +735,96 @@
       { t:'congan', l:0, q:'Câu "Vận chuyển hành khách bằng ô tô" chọn:', o:['Chọn 1.','Chọn 3.'], a:0, e:'Vận chuyển hành khách → chọn 1.', tip:'Vận chuyển hành khách → 1.' },
       { t:'congan', l:0, q:'Câu có hình/chữ "Ngọn lửa, khói" chọn:', o:['Chọn 1.','Chọn 3.'], a:0, e:'Ngọn lửa, khói → chọn 1.', tip:'Ngọn lửa, khói → 1.' },
       { t:'congan', l:0, q:'Câu chữ về "Đường đôi" theo mẹo đặc biệt chọn:', o:['Chọn 1.','Chọn 3.'], a:0, e:'Đường đôi → chọn 1.', tip:'Đường đôi → 1.' }
+  { t:'liet', l:1, q:'Khi điều khiển xe trên đường cao tốc, hành vi nào bị nghiêm cấm?', o:['Quay đầu xe, lùi xe trên đường cao tốc.','Đi đúng làn đường quy định.','Giữ khoảng cách an toàn với xe trước.'], a:0, e:'Quay đầu xe, lùi xe, dừng đỗ trái quy định trên cao tốc là hành vi nghiêm cấm.', tip:'Điểm liệt: Cấm quay đầu/lùi cao tốc.' },
+  { t:'liet', l:1, q:'Gặp tín hiệu đèn vàng nhấpáy ở ngã tư, người lái xe phải xử lý thế nào?', o:['Tăng tốc đi qua nhanh trước khi đèn đỏ.','Giảm tốc độ, chú ý quan sát, nhường đường cho người đi bộ và xe có quyền ưu tiên.','Dừng hẳn lại chờ đến khi có cảnh sát.'], a:1, e:'Đèn vàng nhấp nháy báo hiệu được đi nhưng phải giảm tốc độ và nhường đường.', tip:'Vàng nhấp nháy = giảm tốc, nhường đường.' },
+  { t:'liet', l:1, q:'Người lái xe có được phép vượt xe khác trên cầu hẹp có 1 làn xe không?', o:['Được vượt nếu xe trước xin đường.','Không được vượt.','Được vượt vào ban đêm.'], a:1, e:'Cấm vượt trên cầu hẹp có 1 làn xe.', tip:'Điểm liệt: Cầu hẹp 1 làn = cấm vượt.' },
+  { t:'liet', l:1, q:'Hành vi giao xe cơ giới cho người không đủ điều kiện điều khiển bị xử lý thế nào?', o:['Không vi phạm nếu là người thân.','Bị nghiêm cấm và xử phạt theo quy định.','Chỉ nhắc nhở miệng.'], a:1, e:'Giao xe cho người không đủ điều kiện lái xe là hành vi bị nghiêm cấm.', tip:'Điểm liệt: Cấm giao xe cho người chưa đủ điều kiện.' },
+  { t:'liet', l:1, q:'Khi qua đường sắt không có rào chắn, người lái xe phải làm gì?', o:['Bấm còi liên tục và tăng tốc.','Dừng xe lại quan sát cả hai phía, nếu không có tàu mới được đi qua.','Đi sát xe phía trước để qua nhanh.'], a:1, e:'Đường sắt không rào chắn phải dừng quan sát an toàn mới qua.', tip:'Điểm liệt: Đường sắt không rào = dừng quan sát.' },
+  { t:'liet', l:1, q:'Tài xế có được phép sử dụng điện thoại cầm tay khi đang lái xe không?', o:['Được nghe ngắn nếu đi chậm.','Không được phép.','Được nhắn tin khi dừng đèn đỏ.'], a:1, e:'Cấm dùng tay cầm điện thoại khi điều khiển phương tiện đang lưu thông.', tip:'Điểm liệt: Không dùng điện thoại khi lái.' },
+  { t:'speed', l:0, q:'Trong khu vực đông dân cư, đường đôi có dải phân cách giữa, tốc độ tối đa cho phép của ô tô con là bao nhiêu?', o:['50 km/h.','60 km/h.','70 km/h.'], a:1, e:'Trong KDC có dải phân cách giữa, ô tô con chạy tối đa 60 km/h.', tip:'KDC + dải phân cách = 60 km/h.' },
+  { t:'speed', l:0, q:'Trong khu vực đông dân cư, đường không có dải phân cách giữa, tốc độ tối đa của ô tô con là bao nhiêu?', o:['50 km/h.','60 km/h.','70 km/h.'], a:0, e:'Trong KDC không có dải phân cách giữa, tốc độ tối đa là 50 km/h.', tip:'KDC không phân cách = 50 km/h.' },
+  { t:'speed', l:0, q:'Ngoài khu vực đông dân cư, đường đôi có dải phân cách giữa, ô tô con chạy tối đa bao nhiêu?', o:['80 km/h.','90 km/h.','100 km/h.'], a:1, e:'Ngoài KDC đường đôi có dải phân cách, ô tô con tối đa 90 km/h.', tip:'Ngoài KDC đường đôi = 90 km/h.' },
+  { t:'speed', l:0, q:'Ngoài khu vực đông dân cư, đường hai chiều không có dải phân cách, ô tô con chạy tối đa bao nhiêu?', o:['70 km/h.','80 km/h.','90 km/h.'], a:1, e:'Ngoài KDC đường không phân cách, ô tô con tối đa 80 km/h.', tip:'Ngoài KDC không phân cách = 80 km/h.' },
+  { t:'speed', l:0, q:'Khi mặt đường trơn trượt, mưa lớn, người lái xe cần làm gì về tốc độ?', o:['Giữ nguyên tốc độ tối đa cho phép.','Giảm tốc độ thấp hơn tốc độ tối đa và tăng khoảng cách an toàn.','Tắt đèn để đỡ chói.'], a:1, e:'Thời tiết xấu phải giảm tốc độ và nới rộng khoảng cách an toàn.', tip:'Mưa trơn = giảm tốc, giãn khoảng cách.' },
+  { t:'speed', l:0, q:'Khi chạy 60 km/h trên đường khô ráo, khoảng cách an toàn tối thiểu với xe trước thường là bao nhiêu?', o:['20 m.','35 m.','55 m.'], a:1, e:'Ở ngưỡng 60 km/h, khoảng cách an toàn tối thiểu theo quy chuẩn là 35 m.', tip:'60 km/h → 35 m.' },
+  { t:'speed', l:0, q:'Khi chạy 80 km/h, khoảng cách an toàn tối thiểu với xe trước là bao nhiêu?', o:['35 m.','55 m.','70 m.'], a:1, e:'Ở ngưỡng 80 km/h, khoảng cách an toàn tối thiểu là 55 m.', tip:'80 km/h → 55 m.' },
+  { t:'speed', l:0, q:'Khi chạy 100 km/h, khoảng cách an toàn tối thiểu với xe trước là bao nhiêu?', o:['55 m.','70 m.','100 m.'], a:1, e:'Ở ngưỡng 100 km/h, khoảng cách an toàn tối thiểu là 70 m.', tip:'100 km/h → 70 m.' },
+  { t:'speed', l:0, q:'Khi thấy biển báo hết khu vực đông dân cư, xe được phép làm gì?', o:['Tăng tốc ngay lên mức tối đa ngoài KDC.','Tăng tốc từ từ khi đủ điều kiện an toàn và đúng làn.','Dừng lại kiểm tra lốp.'], a:1, e:'Hết KDC vẫn phải tăng tốc từ từ, quan sát an toàn.', tip:'Hết KDC = tăng từ từ, đúng làn.' },
+  { t:'speed', l:0, q:'Khi đang đi trên đường nhánh nhập vào đường chính, phải xử lý thế nào?', o:['Ưu tiên nhập làn trước xe trên đường chính.','Giảm tốc độ, nhường đường cho xe trên đường chính.','Bấm còi xin đường rồi tạt vào.'], a:1, e:'Xe từ đường nhánh ra phải nhường đường cho xe trên đường chính.', tip:'Đường nhánh → nhường đường chính.' },
+  { t:'speed', l:0, q:'Khi tầm nhìn bị hạn chế bởi sương mù, đèn nào nên bật?', o:['Đèn pha chiếu xa.','Đèn cốt kết hợp đèn sương mù (nếu có).','Chỉ bật đèn xi-nhan trái.'], a:1, e:'Sương mù bật đèn cốt/sương mù để tránh phản xạ gây lóa.', tip:'Sương mù = đèn cốt, không bật pha.' },
+  { t:'speed', l:0, q:'Khi xuống dốc dài, người lái xe nên chọn số thế nào để an toàn?', o:['Về số N cho xe trôi tự do.','Về số thấp tương ứng với độ dốc để dùng phanh động cơ.','Tắt máy để tiết kiệm xăng.'], a:1, e:'Xuống dốc dài phải đi số thấp để hãm động cơ, tránh cháy phanh.', tip:'Xuống dốc = số thấp, cấm về N.' },
+  { t:'sign', l:0, q:'Biển báo hình tròn, nền xanh lam, mũi tên trắng chỉ hướng đi thẳng và rẽ phải có ý nghĩa gì?', o:['Bắt buộc các xe phải đi thẳng hoặc rẽ phải.','Cấm đi thẳng và rẽ phải.','Báo trước sắp đến ngã ba.'], a:0, e:'Biển hiệu lệnh tròn xanh lam buộc đi theo hướng mũi tên.', tip:'Tròn xanh = hiệu lệnh bắt buộc.' },
+  { t:'sign', l:0, q:'Khi gặp vạch kẻ đường màu vàng nét đứt tim đường, người lái xe được phép làm gì?', o:['Không được lấn làn trong mọi trường hợp.','Được phép đè vạch, chuyển làn khi đủ điều kiện an toàn.','Chỉ được dừng xe trên vạch.'], a:1, e:'Vạch vàng nét đứt cho phép vượt/chuyển làn khi an toàn.', tip:'Nét đứt = được chuyển làn khi an toàn.' },
+  { t:'sign', l:0, q:'Vạch kẻ đường màu vàng nét liền ở tim đường có ý nghĩa gì?', o:['Được phép lấn làn vượt xe.','Không được lấn làn hoặc đè lên vạch.','Chỉ cấm xe tải.'], a:1, e:'Vạch vàng nét liền cấm đè vạch, cấm lấn làn ngược chiều.', tip:'Vàng liền = không đè, không lấn.' },
+  { t:'sign', l:0, q:'Biển STOP (bát giác đỏ, chữ trắng) yêu cầu người lái xe làm gì?', o:['Giảm tốc độ rồi đi qua.','Dừng lại tuyệt đối trước vạch dừng hoặc biển.','Chỉ dừng khi có xe cắt ngang.'], a:1, e:'Biển STOP bắt buộc dừng hẳn lại trước khi đi tiếp.', tip:'STOP = dừng hẳn.' },
+  { t:'sign', l:0, q:'Biển báo nguy hiểm có đặc điểm hình dạng và màu sắc nào?', o:['Tam giác đều, viền đỏ, nền vàng.','Tròn, viền đỏ, nền trắng.','Vuông hoặc chữ nhật, nền xanh lam.'], a:0, e:'Biển báo nguy hiểm chuẩn là tam giác đều viền đỏ nền vàng.', tip:'Nguy hiểm = tam giác vàng viền đỏ.' },
+  { t:'sign', l:0, q:'Biển cấm đi ngược chiều có ý nghĩa gì?', o:['Cấm tất cả các xe đi vào theo chiều biển đặt.','Cấm ô tô nhưng cho xe máy đi vào.','Báo đường một chiều.'], a:0, e:'Biển cấm đi ngược chiều cấm mọi phương tiện đi vào theo hướng đó.', tip:'Cấm ngược chiều = cấm mọi xe.' },
+  { t:'sign', l:0, q:'Biển phụ đặt dưới biển chính có tác dụng gì?', o:['Thay thế hoàn toàn biển chính.','Làm rõ thêm hoặc giới hạn phạm vi áp dụng của biển chính.','Chỉ để trang trí.'], a:1, e:'Biển phụ bổ sung thời gian, hướng, loại xe cho biển chính.', tip:'Biển phụ = bổ sung phạm vi.' },
+  { t:'sign', l:0, q:'Vạch mắt võng màu vàng trên mặt đường báo hiệu điều gì?', o:['Khu vực được đỗ xe miễn phí.','Không được dừng xe trong phạm vi vạch để tránh ùn tắc.','Làn dành riêng cho xe đạp.'], a:1, e:'Vạch mắt võng cấm dừng xe trong khu vực giao nhau.', tip:'Mắt võng = không dừng xe.' },
+  { t:'sign', l:0, q:'Khi gặp biển báo đường bị thu hẹp cả hai bên, cần làm gì?', o:['Tăng tốc vượt qua điểm thắt.','Giảm tốc độ, nhường đường theo quy tắc và đi gọn vào giữa.','Dừng hẳn lại chờ hướng dẫn.'], a:1, e:'Đường thu hẹp phải giảm tốc, quan sát nhường xe đối diện.', tip:'Đường thu hẹp = giảm tốc, nhường.' },
+  { t:'sign', l:0, q:'Biển báo hiệu lệnh có dạng hình gì là chủ yếu?', o:['Hình tròn.','Hình tam giác.','Hình thoi.'], a:0, e:'Biển hiệu lệnh chủ yếu là hình tròn nền xanh lam.', tip:'Hiệu lệnh = tròn xanh.' },
+  { t:'sign', l:0, q:'Trong sa hình, thứ tự xét ưu tiên tại nơi giao nhau đúng là gì?', o:['Đường ưu tiên → Xe ưu tiên → Bên phải không vướng.','Xe ưu tiên → Đường ưu tiên → Bên phải không vướng.','Xe đi thẳng → Xe ưu tiên → Rẽ phải.'], a:1, e:'Luôn xét: Xe ưu tiên → Đường ưu tiên → Bên phải trống → Hướng đi.', tip:'Ưu tiên → Đường → Phải trống.' },
+  { t:'sign', l:0, q:'Tại ngã ba không có biển báo hiệu đường ưu tiên, xe rẽ phải phải nhường xe nào?', o:['Xe đi thẳng từ hướng đối diện nếu cùng giao cắt.','Không phải nhường xe nào nếu có làn rẽ riêng.','Chỉ nhường xe máy.'], a:0, e:'Phải quan sát xung quanh, nhường xe ưu tiên và dòng xe giao cắt đúng luật.', tip:'Rẽ phải vẫn phải nhường dòng cắt.' },
+  { t:'sign', l:0, q:'Khi hai xe đi trên cùng đường ưu tiên gặp nhau ở ngã tư, xe rẽ trái nhường xe nào?', o:['Xe đi thẳng từ hướng đối diện.','Xe rẽ phải.','Không cần nhường.'], a:0, e:'Xe rẽ trái phải nhường xe đi thẳng từ hướng đối diện.', tip:'Rẽ trái nhường đi thẳng.' },
+  { t:'sign', l:0, q:'Trong sa hình, xe nào được quyền đi trước khi có xe cứu hỏa đang làm nhiệm vụ?', o:['Xe con đi thẳng.','Xe cứu hỏa.','Xe khách.'], a:1, e:'Xe cứu hỏa nằm trong nhóm xe ưu tiên cao nhất khi làm nhiệm vụ.', tip:'Cứu hỏa đi trước.' },
+  { t:'sign', l:0, q:'Khi đèn tín hiệu giao thông chuyển xanh nhưng giao lộ còn ùn tắc, tài xế nên làm gì?', o:['Tiến vào giữa ngã tư để giữ chỗ.','Chờ ở vạch dừng cho đến khi thoát ùn tắc mới đi.','Bấm còi liên tục.'], a:1, e:'Không cố tiến vào ngã tư khi phía trước bị ùn tắc.', tip:'Kẹt ngã tư = chờ ngoài vạch.' },
+  { t:'sign', l:0, q:'Biển báo cấm đỗ xe có khác gì biển cấm dừng xe không?', o:['Không khác nhau.','Cấm đỗ vẫn được dừng ngắn; cấm dừng thì không được dừng hay đỗ.','Cấm dừng vẫn được đỗ.'], a:1, e:'Dừng là tạm thời (tắt máy/chờ ngắn), đỗ là không giới hạn thời gian.', tip:'Cấm dừng nặng hơn cấm đỗ.' },
+  { t:'sign', l:0, q:'Biển báo đường đôi bắt đầu báo hiệu điều gì?', o:['Đoạn đường có dải phân cách chia hai chiều riêng biệt.','Đoạn đường cấm ô tô.','Đoạn đường chỉ có 1 làn.'], a:0, e:'Biển đường đôi báo hiệu hai chiều tách biệt bởi dải phân cách.', tip:'Đường đôi = có phân cách 2 chiều.' },
+  { t:'sign', l:0, q:'Gặp biển chỉ dẫn hướng đi trên các làn xe, người lái xe phải làm gì?', o:['Chuyển làn sát nút giao để chọn hướng.','Đi đúng làn theo hướng muốn đi từ trước nút giao.','Đi làn nào cũng được.'], a:1, e:'Chọn làn đúng hướng sớm trước khi vào giao lộ.', tip:'Chọn làn sớm trước nút giao.' },
+  { t:'phrase', l:0, q:'Khái niệm "Phần đường xe chạy" được hiểu đúng nhất là gì?', o:['Phần của đường bộ được sử dụng cho phương tiện giao thông qua lại.','Phần đất dành riêng cho người đi bộ.','Lề đường dự phòng khi xe hỏng.'], a:0, e:'Phần đường xe chạy là phần đường phục vụ trực tiếp cho xe qua lại.', tip:'Phần xe chạy = xe qua lại.' },
+  { t:'phrase', l:0, q:'Khái niệm "Dải phân cách" là gì?', o:['Bộ phận của đường để chia mặt đường thành hai chiều hoặc tách làn.','Vạch sơn kẻ tạm thời.','Lề đường đất.'], a:0, e:'Dải phân cách tách chiều xe chạy hoặc tách dòng phương tiện.', tip:'Phân cách = chia chiều/tách làn.' },
+  { t:'phrase', l:0, q:'"Khổ giới hạn của đường bộ" được hiểu thế nào?', o:['Chiều cao, chiều rộng tối đa của đường.','Giới hạn về chiều cao, chiều rộng của đường, cầu, hầm để xe qua an toàn.','Tốc độ tối đa của tuyến.'], a:1, e:'Khổ giới hạn gồm chiều cao và chiều rộng thông thủy của tuyến.', tip:'Khổ giới hạn = cao + rộng.' },
+  { t:'phrase', l:0, q:'"Phương tiện giao thông cơ giới đường bộ" gồm những loại nào?', o:['Ô tô, máy kéo, rơ moóc, xe mô tô, xe gắn máy kể cả xe máy điện...','Chỉ có ô tô con.','Xe đạp và xe xích lô.'], a:0, e:'Xe cơ giới gồm cả mô tô, xe gắn máy (kể cả xe máy điện) và ô tô.', tip:'Cơ giới = có động cơ (kể cả xe máy điện).' },
+  { t:'phrase', l:0, q:'"Đỗ xe" được hiểu là trạng thái thế nào?', o:['Đứng yên không giới hạn thời gian.','Dừng xe tạm thời để đón trả khách.','Xe đang chờ đèn đỏ.'], a:0, e:'Đỗ xe là trạng thái đứng yên của phương tiện không giới hạn thời gian.', tip:'Đỗ xe = đứng yên không giới hạn.' },
+  { t:'phrase', l:0, q:'"Dừng xe" là trạng thái thế nào?', o:['Đứng yên tạm thời trong khoảng thời gian cần thiết.','Đỗ xe qua đêm.','Xe hỏng giữa đường.'], a:0, e:'Dừng xe là đứng yên tạm thời để đón/trả khách, xếp dỡ hàng...', tip:'Dừng xe = đứng yên tạm thời.' },
+  { t:'phrase', l:0, q:'Trong câu hỏi quy tắc có cụm từ "Bị nghiêm cấm", thường chọn đáp án nào?', o:['Đáp án mô tả hành vi vi phạm rõ nhất.','Đáp án có chữ "nhưng được phép".','Đáp án ngắn nhất.'], a:0, e:'Đọc kỹ vế cấm để chọn đúng hành vi bị nghiêm cấm theo luật.', tip:'Hỏi "bị nghiêm cấm" → chọn hành vi sai luật.' },
+  { t:'phrase', l:0, q:'Khi câu hỏi hỏi về trách nhiệm giữ gìn trật tự an toàn giao thông, đáp án đúng thường bao gồm gì?', o:['Trách nhiệm của cơ quan chức năng và mọi cá nhân tham gia giao thông.','Chỉ trách nhiệm của cảnh sát giao thông.','Chỉ trách nhiệm của chủ xe.'], a:0, e:'An toàn giao thông là trách nhiệm chung của toàn xã hội.', tip:'Trách nhiệm chung → chọn ý bao quát.' },
+  { t:'phrase', l:0, q:'"Làn đường" là gì?', o:['Một phần của phần đường xe chạy được chia theo chiều dọc.','Toàn bộ mặt đường kể cả vỉa hè.','Đường gom song song.'], a:0, e:'Làn đường chia theo chiều dọc đủ bề rộng cho xe chạy an toàn.', tip:'Làn đường = chia theo chiều dọc.' },
+  { t:'phrase', l:0, q:'"Đường ưu tiên" là đường như thế nào?', o:['Đường được các phương tiện giao thông qua nơi giao nhau ưu tiên đi trước.','Đường dành riêng cho xe buýt.','Đường có thu phí.'], a:0, e:'Xe trên đường ưu tiên được quyền đi trước tại giao lộ.', tip:'Đường ưu tiên = được đi trước.' },
+  { t:'quick', l:0, q:'Khi lùi xe trong ngõ hẹp, thao tác nào giúp giảm điểm mù hiệu quả nhất?', o:['Chỉ nhìn gương chiếu hậu bên trái.','Quan sát cả 2 gương, quay đầu nhìn thực tế và bật đèn cảnh báo nếu cần.','Đạp ga nhẹ để thoát nhanh.'], a:1, e:'Kết hợp gương và quan sát trực tiếp giúp bao quát điểm mù.', tip:'Lùi xe = gương + nhìn thật.' },
+  { t:'quick', l:0, q:'Khi phát hiện xe phía sau xin vượt mà chưa đủ điều kiện an toàn, tài xế nên làm gì?', o:['Tăng tốc không cho vượt.','Giữ nguyên tốc độ hoặc báo hiệu chưa cho vượt, đi đúng phần đường.','Phanh gấp đột ngột.'], a:1, e:'Không cản trở nguy hiểm và báo hiệu rõ ràng khi chưa thể nhường vượt.', tip:'Chưa an toàn = không tăng tốc, báo hiệu.' },
+  { t:'quick', l:0, q:'Khi xe bị nổ lốp trước khi đang chạy, cách xử lý an toàn là gì?', o:['Đạp phanh gấp hết cỡ.','Giữ chặt vô lăng, nhả ga từ từ, để xe giảm tốc rồi mới phanh nhẹ.','Đánh lái gấp vào lề.'], a:1, e:'Giữ thẳng lái và giảm tốc từ từ tránh lật xe.', tip:'Nổ lốp = giữ chặt lái, nhả ga từ từ.' },
+  { t:'quick', l:0, q:'Khi xe bị mất phanh chân trên đường, thao tác đầu tiên nên làm là gì?', o:['Tắt khóa điện rút chìa.','Về số thấp kết hợp phanh tay từ từ và bật đèn cảnh báo.','Mở cửa nhảy ra ngoài.'], a:1, e:'Dùng số thấp hãm xe và kéo phanh tay từ từ để không khóa bánh.', tip:'Mất phanh = về số thấp + phanh tay từ từ.' },
+  { t:'quick', l:0, q:'Trước khi mở cửa xe bước xuống đường, người lái xe phải làm gì?', o:['Mở nhanh rồi đóng lại.','Quan sát gương và phía sau, chỉ mở khi an toàn.','Bật còi báo hiệu.'], a:1, e:'Mở cửa bất ngờ dễ gây tai nạn cho xe máy đi sau.', tip:'Mở cửa = nhìn gương, an toàn mới mở.' },
+  { t:'quick', l:0, q:'Khi đỗ xe trên dốc cao, nên đánh lái thế nào?', o:['Để bánh thẳng tự do.','Bẻ lái theo quy tắc chèn bánh (tùy dốc lên/xuống) và kéo phanh tay, cài số.','Chỉ cài số P/số 1 không cần phanh tay.'], a:1, e:'Kết hợp phanh tay, cài số và góc bánh xe để chống trôi.', tip:'Đỗ dốc = phanh tay + số + góc bánh.' },
+  { t:'quick', l:0, q:'Khi xe bị ngập nước sâu ngang sàn, nên xử lý thế nào?', o:['Cố đề lại nhiều lần để thoát ra.','Tắt máy, không khởi động lại, gọi cứu hộ và ngắt cọc bình nếu cần.','Mở hết cửa kính rồi chờ nước rút.'], a:1, e:'Cố đề lại khi ngập dễ gây thủy kích hỏng động cơ.', tip:'Ngập nước = tắt máy, cấm đề lại.' },
+  { t:'quick', l:0, q:'Khi đi qua đoạn đường có nhiều trẻ em chơi gần mép đường, cần làm gì?', o:['Bấm còi dài giữ tốc độ.','Giảm tốc độ sâu, sẵn sàng phanh và giữ khoảng cách ngang lớn.','Đi sát lề phải.'], a:1, e:'Trẻ em dễ lao ra bất ngờ nên phải giảm tốc và chừa biên an toàn.', tip:'Gần trẻ em = giảm tốc, chừa biên.' },
+  { t:'calc', l:0, q:'Người đủ bao nhiêu tuổi được phép điều khiển xe mô tô hai bánh có dung tích xi-lanh đến 125 cm3?', o:['Đủ 16 tuổi.','Đủ 18 tuổi.','Đủ 20 tuổi.'], a:1, e:'Điều khiển xe mô tô đến 125 cm3 yêu cầu đủ 18 tuổi.', tip:'Mô tô ≤ 125cc = 18 tuổi.' },
+  { t:'calc', l:0, q:'Người đủ bao nhiêu tuổi được phép điều khiển xe gắn máy (kể cả xe máy điện)?', o:['Đủ 16 tuổi.','Đủ 18 tuổi.','Đủ 21 tuổi.'], a:0, e:'Xe gắn máy dưới 50 cm3 / xe máy điện tương đương yêu cầu đủ 16 tuổi.', tip:'Xe gắn máy = 16 tuổi.' },
+  { t:'calc', l:0, q:'Tuổi tối đa của người lái xe ô tô chở người trên 30 chỗ ngồi (theo quy định hiện hành) thường là bao nhiêu?', o:['Nam 55, nữ 50.','Nam 57, nữ 55.','Nam 60, nữ 58.'], a:1, e:'Nhóm xe chở khách lớn có giới hạn tuổi riêng theo quy định lao động/giao thông.', tip:'Khách > 30 chỗ: rà lại mốc tuổi theo quy định.' },
+  { t:'calc', l:0, q:'Mức nồng độ cồn trong máu hoặc khí thở cho phép đối với người điều khiển ô tô là bao nhiêu?', o:['Dưới 50 mg/100ml máu.','0 (tuyệt đối không có nồng độ cồn).','Dưới 0,25 mg/lít khí thở.'], a:1, e:'Quy định cấm tuyệt đối nồng độ cồn khi điều khiển phương tiện.', tip:'Cồn = 0 tuyệt đối.' },
+  { t:'calc', l:0, q:'Nếu xe chạy 50 km/h, quãng đường đi được trong 36 giây là bao nhiêu km?', o:['0,5 km.','1,0 km.','1,5 km.'], a:0, e:'50 km/h × (36/3600 h) = 0,5 km.', tip:'50 km/h trong 36s = 0,5 km.' },
+  { t:'calc', l:0, q:'Nếu xe chạy 60 km/h, quãng đường đi được trong 1 phút là bao nhiêu km?', o:['0,6 km.','1,0 km.','1,2 km.'], a:1, e:'60 km/h × (1/60 h) = 1,0 km.', tip:'60 km/h trong 1 phút = 1 km.' },
+  { t:'calc', l:0, q:'Hạng giấy phép lái xe ô tô số tự động chở người đến 8 chỗ (không kể tài xế) phổ biến là hạng nào?', o:['Hạng B1.','Hạng C.','Hạng D.'], a:0, e:'Hạng B1 (hoặc B theo phân hạng mới) áp dụng cho xe số tự động đến 8 chỗ ngồi.', tip:'Số tự động ≤ 8 chỗ = B1/B.' },
+  { t:'calc', l:0, q:'Khi dừng xe, đỗ xe cách lề đường tối đa thường không quá bao nhiêu mét nếu không có quy định khác?', o:['0,25 m.','0,50 m.','1,00 m.'], a:0, e:'Xe dừng/đỗ sát lề phải gọn gàng, không cản trở dòng xe.', tip:'Sát lề ≤ 0,25 m (nếu áp dụng).' },
+  { t:'calc', l:0, q:'Khoảng cách tối thiểu từ vị trí dừng/đỗ xe đến miệng cống thoát nước hoặc hầm điện thoại thường là bao nhiêu?', o:['1 m.','5 m.','10 m.'], a:1, e:'Không dừng/đỗ sát miệng cống, điểm quay đầu, che khuất tầm nhìn.', tip:'Tránh miệng cống/giao lộ ~5 m.' },
+  { t:'calc', l:0, q:'Thời gian lái xe liên tục của người lái xe ô tô không quá bao nhiêu giờ?', o:['4 giờ.','6 giờ.','8 giờ.'], a:0, e:'Lái xe liên tục không quá 4 giờ theo quy định an toàn.', tip:'Liên tục ≤ 4 giờ.' },
+  { t:'calc', l:0, q:'Tổng thời gian lái xe trong ngày của người lái xe ô tô không quá bao nhiêu giờ?', o:['8 giờ.','10 giờ.','12 giờ.'], a:1, e:'Tổng thời gian lái xe trong ngày tối đa 10 giờ.', tip:'Trong ngày ≤ 10 giờ.' },
+  { t:'calc', l:0, q:'Khi xe chạy 90 km/h, khoảng cách an toàn tối thiểu trên đường khô ráo là bao nhiêu?', o:['55 m.','70 m.','100 m.'], a:1, e:'Ở mốc 90 km/h, khoảng cách an toàn tối thiểu là 70 m.', tip:'90 km/h → 70 m.' },
+  { t:'calc', l:0, q:'Khi xe chạy 120 km/h, khoảng cách an toàn tối thiểu trên đường khô ráo là bao nhiêu?', o:['70 m.','100 m.','120 m.'], a:1, e:'Ở mốc 120 km/h, khoảng cách an toàn tối thiểu là 100 m.', tip:'120 km/h → 100 m.' },
+  { t:'calc', l:0, q:'Nếu khoảng cách giữa hai xe là 35 m trên đường khô, tốc độ an toàn gợi ý tối đa là bao nhiêu?', o:['50 km/h.','60 km/h.','80 km/h.'], a:1, e:'35 m tương ứng mốc tham chiếu 60 km/h.', tip:'35 m ↔ 60 km/h.' },
+  { t:'calc', l:0, q:'Người có giấy phép lái xe hạng B2 cũ (hoặc tương đương) có được lái xe tải không?', o:['Không được.','Được lái xe tải có khối lượng chuyên chở/toàn bộ theo quy định hạng.','Chỉ được lái xe khách trên 30 chỗ.'], a:1, e:'Hạng B2 trước đây cho phép lái ô tô tải theo giới hạn quy định.', tip:'B2 có phạm vi tải theo quy định.' },
+  { t:'calc', l:0, q:'Niên hạn sử dụng của ô tô chở người trên 9 chỗ ngồi (không tính xe buýt/chuyên dùng) thường là bao nhiêu năm?', o:['15 năm.','20 năm.','25 năm.'], a:1, e:'Ô tô chở người trên 9 chỗ thường có niên hạn 20 năm.', tip:'Khách > 9 chỗ: niên hạn 20 năm.' },
+  { t:'calc', l:0, q:'Niên hạn sử dụng của ô tô tải thường là bao nhiêu năm?', o:['15 năm.','20 năm.','25 năm.'], a:2, e:'Ô tô tải thường có niên hạn sử dụng 25 năm.', tip:'Xe tải: niên hạn 25 năm.' },
+  { t:'calc', l:0, q:'Khi kiểm tra áp suất lốp trước chuyến đi dài, nên đo khi nào?', o:['Khi lốp đang nóng sau khi chạy cao tốc.','Khi lốp nguội (trước khi chạy hoặc sau khi nghỉ lâu).','Lúc nào cũng giống nhau.'], a:1, e:'Đo áp suất khi lốp nguội cho kết quả chính xác nhất.', tip:'Đo lốp khi nguội.' },
+  { t:'special', l:0, q:'Trong câu hỏi sa hình có nhiều xe cùng vào giao nhau, thứ tự ưu tiên xét theo yếu tố nào trước?', o:['Xe bên phải không vướng.','Xe đi thẳng.','Xe ưu tiên theo quy định (cứu hỏa, quân sự, công an, cứu thương...).'], a:2, e:'Luôn xét xe ưu tiên trước, sau đó đường ưu tiên, rồi bên phải không vướng.', tip:'Ưu tiên trước → đường → phải trống.' },
+  { t:'special', l:0, q:'Khi gặp câu hỏi có đáp án "Cả ý 1 và ý 2" trong phần quy tắc an toàn, nguyên tắc chọn là gì?', o:['Luôn chọn mặc định không cần đọc.','Kiểm tra xem cả 2 ý có đúng luật và không mâu thuẫn nhau không.','Luôn chọn ý ngắn hơn.'], a:1, e:'Cần đối chiếu cả 2 ý với luật để tránh bẫy câu phủ định.', tip:'Đọc cả 2 ý trước khi chọn "Cả...".' },
+  { t:'special', l:0, q:'Khi xe cứu thương đang bật đèn và còi ưu tiên đi phía sau, người lái xe nên làm gì?', o:['Giữ nguyên làn vì đang đi đúng tốc độ.','Giảm tốc độ, sát lề phải/trái gọn nhất để nhường đường ngay.','Tăng tốc để thoát khỏi tầm xe ưu tiên.'], a:1, e:'Nhường đường ngay cho xe ưu tiên đang làm nhiệm vụ.', tip:'Xe ưu tiên = nhường ngay.' },
+  { t:'special', l:0, q:'Khi vào vòng xuyến có biển nhường đường cho xe đi từ bên trái, xe nào được đi trước?', o:['Xe đã ở trong vòng xuyến / từ bên trái theo biển.','Xe vừa nhập vòng xuyến.','Xe tải lớn nhất.'], a:0, e:'Chấp hành đúng biển nhường đường tại vòng xuyến.', tip:'Theo biển nhường tại vòng xuyến.' },
+  { t:'special', l:0, q:'Khi gặp tai nạn giao thông có người bị thương, trách nhiệm của người lái xe đi qua là gì?', o:['Chụp ảnh rồi đi tiếp.','Dừng xe hỗ trợ cứu nạn, bảo vệ hiện trường và báo cơ quan chức năng.','Di chuyển xe ra khỏi hiện trường ngay.'], a:1, e:'Hỗ trợ người bị nạn và báo tin là nghĩa vụ bắt buộc.', tip:'Tai nạn = cứu người, giữ hiện trường, báo tin.' },
+  { t:'special', l:0, q:'Khi vận chuyển hàng hóa cồng kềnh trên ô tô, yêu cầu bắt buộc là gì?', o:['Không cần chằng buộc nếu đi gần.','Chằng buộc chắc chắn, có cờ/đèn báo hiệu phần nhô ra đúng quy định.','Mở cốp sau để thoáng.'], a:1, e:'Hàng cồng kềnh phải cố định an toàn và có tín hiệu cảnh báo.', tip:'Hàng cồng kềnh = buộc chặt + báo hiệu.' },
+  { t:'special', l:0, q:'Khi đi qua đoạn đường ngập nước nhẹ, nên giữ chân ga thế nào?', o:['Nhấp nhả liên tục.','Giữ đều ga ở số thấp để không lọt nước vào ống xả.','Đạp ga thật sâu cho vọt qua.'], a:1, e:'Giữ đều ga giúp tạo áp lực đẩy nước ra khỏi ống xả.', tip:'Qua nước = đều ga, số thấp.' },
+  { t:'special', l:0, q:'Khi đỗ xe trên đường phố có vỉa hè, bánh xe phải cách mép vỉa hè tối đa bao nhiêu (nếu có biển)?', o:['Sát mép, không chắn lối đi bộ/lối ra vào.','Cách 1 m.','Cách 2 m.'], a:0, e:'Đỗ xe gọn gàng, không chắn lối lên xuống nhà dân và lối đi bộ.', tip:'Đỗ xe gọn, không chắn lối.' },
+  { t:'special', l:0, q:'Khi chuyển làn trên đường cao tốc, thao tác đúng là gì?', o:['Bật xi-nhan, quan sát gương + điểm mù, chuyển làn dứt khoát rồi tắt xi-nhan.','Chuyển làn trước rồi mới bật xi-nhan.','Phanh gấp ngay khi chuyển làn.'], a:0, e:'Quan sát kỹ điểm mù và báo hiệu đủ thời gian trước khi chuyển làn.', tip:'Xi-nhan → soi gương/điểm mù → chuyển làn.' },
+  { t:'special', l:0, q:'Khi bị xe khác vượt bên phải trái quy định, người lái xe nên làm gì?', o:['Đánh lái ép lại.','Giữ bình tĩnh, đi đúng làn và giữ khoảng cách an toàn.','Phanh gấp để dằn mặt.'], a:1, e:'Không phản ứng cực đoan gây va chạm dây chuyền.', tip:'Giữ bình tĩnh, đúng làn.' },
+  { t:'special', l:0, q:'Khi đèn báo lỗi ABS sáng trên táp-lô, xe vẫn vận hành được nhưng cần lưu ý gì?', o:['Phanh vẫn hoạt động nhưng mất chống bó cứng, cần đi chậm và giữ khoảng cách lớn.','Xe lập tức mất lái hoàn toàn.','Không cần quan tâm.'], a:0, e:'ABS lỗi khiến bánh dễ khóa cứng khi phanh gấp trên đường trơn.', tip:'Lỗi ABS = đi chậm, phanh sớm.' },
+  { t:'special', l:0, q:'Khi đèn báo nhiệt độ nước làm mát lên vùng đỏ, cần làm gì?', o:['Tiếp tục chạy thêm 10 km.','Tấp vào lề an toàn, tắt máy, chờ nguội rồi mới kiểm tra nước làm mát.','Mở nắp két nước ngay lập tức.'], a:1, e:'Mở nắp két nước khi đang nóng dễ gây bỏng hơi nước áp suất cao.', tip:'Quá nhiệt = tấp lề, tắt máy, chờ nguội.' },
+  { t:'special', l:0, q:'Khi vào cua gấp trên đường đèo, nguyên tắc phanh đúng là gì?', o:['Phanh gấp ngay giữa cua.','Giảm tốc và phanh trước khi vào cua, giữ đều ga nhẹ khi ôm cua.','Về số N thả trôi.'], a:1, e:'Phanh trước cua giúp xe ổn định trọng tâm trước khi đánh lái.', tip:'Phanh trước cua, đều ga trong cua.' },
+  { t:'special', l:0, q:'Khi thấy xe đối diện bật đèn pha gây chói mắt ban đêm, nên xử lý thế nào?', o:['Bật đèn pha chiếu thẳng lại.','Giảm tốc độ, hướng tầm nhìn về vạch mép phải đường và nháy đèn báo hiệu ngắn.','Nhắm mắt đi tiếp.'], a:1, e:'Tránh nhìn thẳng vào đèn pha đối diện để không mất tầm nhìn tạm thời.', tip:'Bị chói = nhìn mép phải, giảm tốc.' },
+  { t:'special', l:0, q:'Khi chở trẻ nhỏ trên ô tô, biện pháp an toàn đúng nhất là gì?', o:['Để trẻ đứng giữa hai ghế trước.','Dùng ghế/thiết bị an toàn phù hợp cho trẻ và thắt dây an toàn đúng cách.','Bế trẻ ngồi lòng người lái.'], a:1, e:'Không bế trẻ ở ghế trước và luôn dùng thiết bị an toàn phù hợp.', tip:'Trẻ nhỏ = ghế/dây an toàn đúng chuẩn.' },
+  { t:'special', l:0, q:'Khi trời mưa lớn có sấm sét, người lái xe ô tô nên làm gì?', o:['Xuống xe đứng dưới gốc cây to trú mưa.','Ở trong khoang xe đóng kín cửa, bật đèn cảnh báo và tránh vùng ngập sâu.','Mở cửa sổ thò tay ra ngoài.'], a:1, e:'Khoang xe kín đóng vai trò che chắn tốt hơn đứng ngoài trời.', tip:'Sấm sét = ở trong xe kín, tránh cây cao.' },
+  { t:'special', l:0, q:'Khi nhận thấy buồn ngủ trong lúc lái xe đường dài, giải pháp đúng là gì?', o:['Uống tạm nước rồi chạy cố.','Dừng xe ở nơi an toàn, nghỉ ngơi hoặc đổi tài xế.','Bật nhạc thật to và mở cửa sổ.'], a:1, e:'Buồn ngủ là nguyên nhân lớn gây tai nạn, chỉ nghỉ ngơi mới hết.', tip:'Buồn ngủ = dừng nghỉ hoặc đổi lái.' },
+  { t:'special', l:0, q:'Khi kiểm tra giấy tờ trước khi xuất phát, cần đảm bảo gì?', o:['Đầy đủ giấy phép lái xe phù hợp hạng, đăng kiểm, bảo hiểm và giấy tờ xe hợp lệ.','Chỉ cần điện thoại có ảnh chụp.','Không cần mang nếu quen đường.'], a:0, e:'Đủ giấy tờ hợp lệ giúp chủ động khi kiểm soát và xử lý sự cố.', tip:'Đủ giấy tờ trước khi lăn bánh.' }
     ];
 
     const QUESTIONS_BANK = BASE_BANK.map((it, idx) => ({
@@ -768,6 +858,7 @@ function updateWrongTagCounts(bank) {
     if (badge) badge.textContent = String(count);
   });
 }
+updateWrongTagCounts(QUESTIONS_BANK);
     function getQuestionSVG(id) {
       const wrap = (svg, caption) => `
         <div class="my-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center gap-1.5">
@@ -925,7 +1016,7 @@ function updateWrongTagCounts(bank) {
       try {
         const liveUrl = 'https://hoclaixekokho.github.io/hoc-lai-xe-ko-kho-on-thi/';
         const url = (window.location.href && /^https?:\/\//.test(window.location.href)) ? window.location.href : liveUrl;
-        const shareText = 'Ôn thi lý thuyết 80 câu hay sai, 7 nhóm mẹo, mô phỏng 120 TH, sa hình B1/B2/C1 cùng Thầy Hà Long Biên: ' + url;
+        const shareText = 'Ôn thi lý thuyết 170 câu hay sai, 7 nhóm mẹo, mô phỏng 120 TH, sa hình B1/B2/C1 cùng Thầy Hà Long Biên: ' + url;
 
         if (platform === 'copy') {
           copyText(url).then(() => showToast('Đã sao chép link! Gửi cho bạn cùng thi nhé.', '✅'));
@@ -1019,7 +1110,7 @@ function updateWrongTagCounts(bank) {
       }
     }
 
-    // ==================== 80 CÂU HAY SAI ====================
+    // ==================== 170 câu hay sai ====================
     function renderTopicFilters() {
       try {
         const bar = document.getElementById('topicFilterBar');
